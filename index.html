@@ -1,1346 +1,1349 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#08090c">
 
-<title>SHAHZAD OFFICIAL 007</title>
+<title>SHAHZAD OFFICIAL 007 | ELITE WORLD</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Cinzel:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
+:root{
+ --bg:#08090c;
+ --panel:#111319;
+ --gold:#d6b46a;
+ --gold2:#ffe7a5;
+ --white:#f6f1e5;
+ --muted:#9b9b9b;
+ --line:#d6b46a35;
+}
 
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
 }
 
-html{
-scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth}
 
 body{
-background:#050505;
-color:white;
-font-family:'Poppins',sans-serif;
-overflow-x:hidden;
+ background:var(--bg);
+ color:var(--white);
+ font-family:'Poppins',sans-serif;
+ overflow-x:hidden;
 }
-
-:root{
---gold:#d4af37;
---light:#fff1aa;
---dark:#8e681d;
-}
-
-/* BACKGROUND */
 
 #particles{
-position:fixed;
-inset:0;
-width:100%;
-height:100%;
-z-index:0;
-pointer-events:none;
-}
-
-#website,
-#lockScreen{
-position:relative;
-z-index:1;
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:-1;
+ pointer-events:none;
 }
 
 body:before{
-content:"";
-position:fixed;
-inset:0;
-background:
-radial-gradient(circle at 50% 20%,#b58b291c,transparent 45%),
-radial-gradient(circle at 10% 80%,#d4af3710,transparent 40%);
-z-index:0;
-pointer-events:none;
+ content:"";
+ position:fixed;
+ inset:0;
+ background:
+ radial-gradient(ellipse at 50% 0%,#d6b46a12,transparent 45%),
+ radial-gradient(ellipse at 100% 80%,#b18a3810,transparent 40%);
+ z-index:-2;
+ pointer-events:none;
 }
 
-/* GOLD ANIMATION */
-
-.gold-text{
-background:linear-gradient(
-110deg,
-#8d681e,
-#f8df8a,
-#fff9d9,
-#c59630,
-#fff0a6,
-#8d681e
-);
-background-size:300%;
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-animation:goldMove 4s linear infinite;
+.gold{
+ background:linear-gradient(110deg,#8e6928,#f8e4a9,#fff8db,#b88d3c,#ffe7a5);
+ background-size:300%;
+ color:transparent;
+ background-clip:text;
+ -webkit-background-clip:text;
+ animation:goldFlow 6s linear infinite;
 }
 
-@keyframes goldMove{
-0%{background-position:0%}
-100%{background-position:300%}
+@keyframes goldFlow{
+ to{background-position:300%}
 }
 
-/* TEXT GLOW */
-
-.animated-text{
-animation:textGlow 4s ease-in-out infinite;
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-10px)}
 }
 
-@keyframes textGlow{
-0%,100%{
-text-shadow:0 0 3px #d4af3710;
-}
-50%{
-text-shadow:0 0 14px #d4af3750;
-}
+@keyframes glow{
+ 0%,100%{box-shadow:0 0 15px #d6b46a10}
+ 50%{box-shadow:0 0 35px #d6b46a35}
 }
 
-/* PASSWORD SCREEN */
-
-#lockScreen{
-position:fixed;
-inset:0;
-z-index:9999;
-background:#050505;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
-text-align:center;
+@keyframes rotate{
+ to{transform:rotate(360deg)}
 }
 
-.lock-box{
-width:100%;
-max-width:430px;
-padding:42px 25px;
-border:1px solid var(--gold);
-background:linear-gradient(145deg,#17130a,#050505);
-box-shadow:0 0 50px #d4af3720;
-animation:appear 1.2s ease;
+@keyframes enter{
+ from{opacity:0;transform:translateY(35px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
-@keyframes appear{
-from{
-opacity:0;
-transform:translateY(40px) scale(.95);
-}
-to{
-opacity:1;
-transform:translateY(0) scale(1);
-}
+/* INTRO SCREEN */
+
+#intro{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:#08090c;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:20px;
+ transition:1s;
 }
 
-.lock-logo{
-font-family:'Cinzel',serif;
-font-size:clamp(22px,6vw,32px);
-font-weight:900;
-letter-spacing:3px;
+.intro-content{
+ max-width:500px;
 }
 
-.lock-sub{
-margin:20px 0 30px;
-color:#c8ad68;
-font-size:11px;
-letter-spacing:5px;
+.emblem{
+ width:120px;
+ height:120px;
+ border:2px solid var(--gold);
+ border-radius:50%;
+ margin:0 auto 30px;
+ display:grid;
+ place-items:center;
+ position:relative;
+ animation:float 4s ease-in-out infinite;
 }
 
-.lock-box input{
-width:100%;
-padding:17px;
-background:#100e09;
-border:1px solid #9c792f;
-color:white;
-outline:none;
-text-align:center;
-font-size:15px;
-letter-spacing:3px;
-margin-bottom:20px;
-font-family:'Poppins',sans-serif;
+.emblem:before{
+ content:"";
+ position:absolute;
+ inset:-9px;
+ border:1px dashed var(--gold);
+ border-radius:50%;
+ animation:rotate 12s linear infinite;
 }
 
-.lock-box input:focus{
-border-color:#ffe18a;
-box-shadow:0 0 20px #d4af3730;
+.emblem span{
+ font-family:'Orbitron';
+ font-size:38px;
+ font-weight:900;
 }
 
-.unlock-btn{
-width:100%;
-padding:16px;
-background:linear-gradient(90deg,#98701d,#ffe18a,#c49a35);
-border:none;
-color:black;
-font-weight:800;
-letter-spacing:3px;
-font-size:13px;
-cursor:pointer;
-transition:.4s;
+.intro-title{
+ font-family:'Cinzel';
+ font-size:clamp(24px,6vw,40px);
+ letter-spacing:3px;
 }
 
-.unlock-btn:hover{
-box-shadow:0 0 30px #d4af37;
-transform:translateY(-4px);
+.intro-sub{
+ color:var(--gold);
+ letter-spacing:5px;
+ font-size:10px;
+ margin:18px 0 35px;
 }
 
-#error{
-color:#ff7777;
-font-size:12px;
-margin-top:15px;
+.enter-btn{
+ padding:16px 35px;
+ background:linear-gradient(110deg,#9d742c,#ffe6a0,#bd923e);
+ border:0;
+ color:#08090c;
+ font-weight:800;
+ letter-spacing:3px;
+ cursor:pointer;
+ transition:.4s;
 }
 
-/* HEADER */
+.enter-btn:hover{
+ transform:scale(1.06);
+ box-shadow:0 0 30px #d6b46a70;
+}
+
+/* MAIN WEBSITE */
+
+#website{
+ display:none;
+ animation:enter 1s ease;
+}
 
 header{
-position:sticky;
-top:0;
-z-index:100;
-background:#080808f2;
-backdrop-filter:blur(20px);
-border-bottom:1px solid #9c792f;
-padding:20px 12px;
-text-align:center;
+ position:sticky;
+ top:0;
+ z-index:100;
+ padding:17px 5%;
+ background:#08090ceF;
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
 }
 
-.logo{
-font-family:'Cinzel',serif;
-font-size:clamp(18px,4.5vw,29px);
-font-weight:900;
-letter-spacing:3px;
+.brand{
+ font-family:'Orbitron';
+ font-size:16px;
+ font-weight:900;
+ letter-spacing:2px;
 }
 
-/* CLOCK */
-
-.time-box{
-margin-top:13px;
+.brand small{
+ display:block;
+ font-size:8px;
+ letter-spacing:5px;
+ color:var(--gold);
+ margin-top:5px;
 }
-
-#timeButton{
-padding:11px 20px;
-border:1px solid #a78338;
-background:#100e09;
-color:#f3d47c;
-font-family:'Poppins',sans-serif;
-font-size:11px;
-letter-spacing:2px;
-border-radius:30px;
-cursor:pointer;
-transition:.4s;
-}
-
-#timeButton:hover{
-background:#d4af37;
-color:black;
-box-shadow:0 0 20px #d4af3760;
-}
-
-#clock{
-font-size:12px;
-color:#d9bd70;
-margin-top:9px;
-letter-spacing:1px;
-}
-
-/* NAVIGATION */
 
 nav{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:22px;
-margin-top:20px;
+ display:flex;
+ flex-wrap:wrap;
+ gap:22px;
 }
 
 nav a{
-font-size:11px;
-letter-spacing:2px;
-color:#d6bd7b;
-text-decoration:none;
-transition:.4s;
+ text-decoration:none;
+ color:#c9c2b3;
+ font-size:10px;
+ letter-spacing:1.5px;
+ transition:.3s;
 }
 
-nav a:hover{
-color:white;
-text-shadow:0 0 15px gold;
+nav a:hover{color:var(--gold2)}
+
+section{
+ padding:95px 7%;
+ text-align:center;
+}
+
+.section-tag{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:5px;
+ margin-bottom:15px;
+}
+
+.heading{
+ font-family:'Cinzel';
+ font-size:clamp(27px,5vw,46px);
+ letter-spacing:3px;
+ margin-bottom:18px;
+}
+
+.description{
+ max-width:650px;
+ margin:0 auto;
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
 }
 
 /* HERO */
 
 .hero{
-min-height:90vh;
-display:flex;
-align-items:center;
-justify-content:center;
-flex-direction:column;
-text-align:center;
-padding:60px 20px;
+ min-height:90vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:80px 20px;
+ text-align:center;
+ position:relative;
 }
 
-.small{
-color:#d5b45f;
-font-size:12px;
-letter-spacing:5px;
-animation:appear 2s ease;
+.hero-circle{
+ width:180px;
+ height:180px;
+ border:1px solid #d6b46a70;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ position:relative;
+ margin-bottom:40px;
+ animation:float 5s ease-in-out infinite;
 }
 
-.line{
-width:140px;
-height:2px;
-background:linear-gradient(90deg,transparent,#ffe18a,transparent);
-margin:25px auto;
-animation:lineGlow 3s ease-in-out infinite;
+.hero-circle:before{
+ content:"";
+ position:absolute;
+ inset:-12px;
+ border:1px dashed #d6b46a80;
+ border-radius:50%;
+ animation:rotate 20s linear infinite;
 }
 
-@keyframes lineGlow{
-0%,100%{
-opacity:.4;
-width:100px;
-}
-50%{
-opacity:1;
-width:180px;
-}
+.hero-circle span{
+ font-family:'Orbitron';
+ font-size:55px;
+ font-weight:900;
 }
 
 .hero h1{
-font-family:'Cinzel',serif;
-font-size:clamp(48px,12vw,105px);
-font-weight:900;
-letter-spacing:5px;
-animation:nameFloat 4s ease-in-out infinite;
-filter:drop-shadow(0 0 20px #d4af3760);
+ font-family:'Cinzel';
+ font-size:clamp(38px,9vw,90px);
+ font-weight:900;
+ letter-spacing:4px;
+ filter:drop-shadow(0 0 20px #d6b46a30);
 }
 
-@keyframes nameFloat{
-0%,100%{transform:translateY(0)}
-50%{transform:translateY(-12px)}
+.hero-label{
+ color:var(--gold);
+ letter-spacing:7px;
+ font-size:11px;
+ margin-top:15px;
 }
 
 .urdu{
-font-family:'Noto Nastaliq Urdu',serif;
-font-size:clamp(19px,5vw,28px);
-line-height:2.5;
-color:#f2d991;
-margin-top:20px;
-text-shadow:0 0 18px #d4af3750;
-animation:urduGlow 4s ease-in-out infinite;
+ font-family:'Noto Nastaliq Urdu';
+ color:#f0d89d;
+ font-size:clamp(17px,4vw,25px);
+ line-height:2.6;
+ margin-top:35px;
 }
 
-@keyframes urduGlow{
-0%,100%{
-text-shadow:0 0 5px #d4af3720;
-}
-50%{
-text-shadow:0 0 22px #d4af3780;
-}
-}
-
-.intro{
-max-width:650px;
-color:#c9c0af;
-font-size:15px;
-line-height:2.2;
-margin-top:20px;
+.hero-buttons{
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+ justify-content:center;
+ margin-top:35px;
 }
 
-.button{
-display:inline-block;
-margin-top:30px;
-padding:16px 35px;
-border:1px solid var(--gold);
-color:#e9cb79;
-text-decoration:none;
-letter-spacing:2px;
-font-size:12px;
-transition:.4s;
+.btn{
+ padding:15px 27px;
+ border:1px solid var(--gold);
+ color:var(--gold2);
+ background:transparent;
+ text-decoration:none;
+ font-size:10px;
+ letter-spacing:2px;
+ cursor:pointer;
+ transition:.4s;
 }
 
-.button:hover{
-background:#d4af37;
-color:black;
-box-shadow:0 0 30px #d4af3780;
+.btn:hover{
+ background:var(--gold);
+ color:#08090c;
+ box-shadow:0 0 25px #d6b46a60;
 }
 
-/* SECTIONS */
+/* CLOCK */
 
-section{
-padding:85px 20px;
-text-align:center;
+.clock-card{
+ margin-top:45px;
+ padding:18px 30px;
+ border:1px solid var(--line);
+ background:#ffffff05;
+ backdrop-filter:blur(15px);
+ border-radius:12px;
 }
 
-.heading{
-font-family:'Cinzel',serif;
-font-size:clamp(27px,6vw,42px);
-letter-spacing:3px;
-margin-bottom:40px;
+.clock-card button{
+ background:none;
+ border:none;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:3px;
+ cursor:pointer;
 }
 
-/* GENERAL CARDS */
+#clock{
+ margin-top:10px;
+ font-family:'Orbitron';
+ font-size:18px;
+ color:var(--white);
+}
+
+#date{
+ font-size:10px;
+ color:var(--muted);
+ margin-top:8px;
+}
+
+/* CARDS */
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:22px;
+ max-width:1100px;
+ margin:45px auto 0;
+}
 
 .card{
-max-width:850px;
-margin:20px auto;
-padding:40px 25px;
-background:linear-gradient(145deg,#17140c,#080808);
-border:1px solid #8f6d2d;
-box-shadow:0 0 35px #c49b3510;
-transition:.5s;
+ padding:35px 25px;
+ background:linear-gradient(145deg,#191a20,#0c0d11);
+ border:1px solid var(--line);
+ border-radius:15px;
+ transition:.5s;
+ position:relative;
+ overflow:hidden;
+ animation:glow 5s infinite;
 }
 
 .card:hover{
-border-color:#ffe18a;
-box-shadow:0 0 35px #d4af3740;
-transform:translateY(-7px);
+ transform:translateY(-9px);
+ border-color:var(--gold);
 }
 
 .card h3{
-font-family:'Cinzel',serif;
-font-size:25px;
-margin-bottom:20px;
+ font-family:'Cinzel';
+ font-size:19px;
+ margin-bottom:15px;
 }
 
 .card p{
-font-size:14px;
-color:#c1b8a7;
-line-height:2.2;
+ color:var(--muted);
+ font-size:12px;
+ line-height:2;
 }
 
-/* TEAM SECTION */
-
-.team-title{
-font-family:'Cinzel',serif;
-font-size:17px;
-letter-spacing:5px;
-margin-bottom:35px;
+.card-number{
+ font-family:'Orbitron';
+ font-size:30px;
+ margin-bottom:20px;
 }
 
-.team-grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:18px;
-max-width:650px;
-margin:auto;
+/* ABOUT */
+
+.about-box{
+ max-width:850px;
+ margin:40px auto 0;
+ padding:45px;
+ border:1px solid var(--line);
+ border-radius:15px;
+ background:linear-gradient(130deg,#181a20,#0a0b0f);
 }
 
-/* ALL FOUR MEMBER CARDS */
-
-.friend{
-position:relative;
-padding:38px 12px;
-background:linear-gradient(
-145deg,
-#201a0c,
-#090909,
-#17120a
-);
-border:1px solid #b18a3d;
-box-shadow:0 0 20px #d4af3710;
-transition:.5s;
-overflow:hidden;
-animation:memberFloat 4s ease-in-out infinite;
+.about-box h3{
+ font-family:'Cinzel';
+ font-size:24px;
+ margin-bottom:22px;
 }
 
-.friend:nth-child(2){
-animation-delay:.5s;
+.about-box p{
+ color:#aaa;
+ font-size:13px;
+ line-height:2.5;
 }
 
-.friend:nth-child(3){
-animation-delay:1s;
+/* SKILLS */
+
+.skill{
+ max-width:650px;
+ margin:25px auto;
+ text-align:left;
 }
 
-.friend:nth-child(4){
-animation-delay:1.5s;
+.skill-info{
+ display:flex;
+ justify-content:space-between;
+ font-size:11px;
+ margin-bottom:10px;
 }
 
-@keyframes memberFloat{
-0%,100%{
-transform:translateY(0);
-}
-50%{
-transform:translateY(-7px);
-}
+.bar{
+ height:6px;
+ background:#292929;
+ border-radius:20px;
+ overflow:hidden;
 }
 
-/* GOLDEN LIGHT EFFECT */
-
-.friend:before{
-content:"";
-position:absolute;
-top:0;
-left:-120%;
-width:60%;
-height:100%;
-background:linear-gradient(
-90deg,
-transparent,
-#fff3b525,
-transparent
-);
-transform:skewX(-25deg);
-animation:cardLight 5s infinite;
+.bar span{
+ display:block;
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#98702d,#ffe6a0);
+ border-radius:20px;
+ transition:2s;
 }
 
-@keyframes cardLight{
-0%{left:-120%}
-60%,100%{left:150%}
+/* AI */
+
+.ai-box{
+ max-width:750px;
+ margin:40px auto 0;
+ border:1px solid var(--line);
+ border-radius:15px;
+ overflow:hidden;
+ background:#111319;
 }
 
-.friend:hover{
-border-color:#fff0a6;
-box-shadow:0 0 35px #d4af3760;
-transform:translateY(-10px) scale(1.03);
+.ai-head{
+ padding:22px;
+ background:#1a1b20;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
 }
 
-/* MEMBER NUMBER */
-
-.member-number{
-position:relative;
-font-family:'Cinzel',serif;
-font-size:29px;
-font-weight:900;
-margin-bottom:22px;
+.ai-head h3{
+ font-family:'Orbitron';
+ font-size:13px;
+ color:var(--gold);
 }
 
-/* MEMBER NAME SAME AS SHAHZAD */
-
-.member-name{
-position:relative;
-font-family:'Cinzel',serif;
-font-size:clamp(17px,4vw,26px);
-font-weight:900;
-letter-spacing:2px;
-background:linear-gradient(
-110deg,
-#8d681e,
-#f8df8a,
-#fff9d9,
-#c59630,
-#fff0a6,
-#8d681e
-);
-background-size:300%;
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-animation:goldMove 4s linear infinite;
-filter:drop-shadow(0 0 10px #d4af3740);
+.online{
+ font-size:9px;
+ color:#9bd69b;
 }
 
-.friend p{
-position:relative;
-font-size:11px;
-margin-top:17px;
-letter-spacing:2px;
-color:#c9b994;
+#chat{
+ height:300px;
+ padding:20px;
+ overflow-y:auto;
+ text-align:left;
+}
+
+.message{
+ max-width:85%;
+ padding:13px 16px;
+ margin-bottom:14px;
+ border-radius:10px;
+ font-size:12px;
+ line-height:1.8;
+}
+
+.bot{
+ background:#202127;
+ border:1px solid #d6b46a25;
+}
+
+.user{
+ background:#544324;
+ margin-left:auto;
+}
+
+.chat-input{
+ display:flex;
+ border-top:1px solid var(--line);
+}
+
+.chat-input input{
+ flex:1;
+ min-width:0;
+ padding:17px;
+ background:#0b0c10;
+ border:0;
+ outline:none;
+ color:white;
+ font-family:'Poppins';
+}
+
+.chat-input button{
+ padding:0 25px;
+ background:var(--gold);
+ color:#08090c;
+ border:0;
+ cursor:pointer;
+ font-weight:800;
+}
+
+/* SECRET DASHBOARD */
+
+.secret-box{
+ max-width:750px;
+ margin:40px auto;
+ padding:40px 25px;
+ background:linear-gradient(145deg,#191a20,#090a0d);
+ border:1px solid var(--line);
+ border-radius:15px;
+}
+
+.secret-box input{
+ padding:15px;
+ width:100%;
+ max-width:350px;
+ background:#08090c;
+ border:1px solid var(--line);
+ color:white;
+ outline:none;
+ text-align:center;
+ margin:20px 0;
+}
+
+.secret-box button{
+ padding:15px 25px;
+ background:linear-gradient(100deg,#a27a32,#ffe7a5);
+ border:0;
+ cursor:pointer;
+ font-weight:800;
+ letter-spacing:2px;
+}
+
+#secretContent{
+ display:none;
+ margin-top:30px;
+ padding:25px;
+ border:1px solid var(--line);
+ border-radius:10px;
+}
+
+#secretContent p{
+ color:#aaa;
+ line-height:2;
+ font-size:13px;
 }
 
 /* FREE FIRE */
 
 .game-id{
-font-family:'Cinzel',serif;
-font-size:clamp(22px,6vw,37px);
-letter-spacing:2px;
-margin:25px 0;
+ font-family:'Orbitron';
+ font-size:clamp(21px,5vw,34px);
+ margin:25px 0;
+ letter-spacing:2px;
 }
 
 /* SOCIAL */
 
-.socials{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:15px;
-margin-top:30px;
+.social-link{
+ display:inline-block;
+ padding:15px 30px;
+ border:1px solid var(--gold);
+ color:var(--gold2);
+ text-decoration:none;
+ font-size:11px;
+ letter-spacing:3px;
+ margin-top:25px;
+ transition:.4s;
 }
 
-.social{
-padding:15px 25px;
-border:1px solid #a78338;
-color:#e7c46b;
-text-decoration:none;
-font-size:12px;
-letter-spacing:2px;
-transition:.4s;
+.social-link:hover{
+ background:var(--gold);
+ color:#08090c;
 }
 
-.social:hover{
-background:#cba54d;
-color:black;
-box-shadow:0 0 25px #cba54d80;
-transform:translateY(-5px);
-}
-
-/* FULL RED BMW PHOTO */
+/* BMW */
 
 .car-box{
-max-width:1100px;
-margin:30px auto;
-border:1px solid #b18a3d;
-overflow:hidden;
-background:#080808;
-box-shadow:0 0 40px #d4af3730;
+ max-width:1050px;
+ margin:40px auto 0;
+ border:1px solid var(--line);
+ border-radius:15px;
+ overflow:hidden;
+ background:#111;
 }
 
 .car-box img{
-width:100%;
-height:auto;
-max-height:650px;
-object-fit:contain;
-display:block;
-transition:1s;
+ width:100%;
+ display:block;
+ transition:1s;
 }
 
 .car-box:hover img{
-transform:scale(1.025);
-}
-
-.car-caption{
-font-family:'Cinzel',serif;
-font-size:clamp(13px,3vw,19px);
-letter-spacing:4px;
-margin-top:25px;
+ transform:scale(1.04);
 }
 
 /* VISION */
 
 .quote{
-max-width:850px;
-margin:auto;
-padding:45px 20px;
-border-top:1px solid #ad8435;
-border-bottom:1px solid #ad8435;
-background:#ffffff05;
-}
-
-.quote h2{
-font-family:'Cinzel',serif;
-font-size:clamp(19px,5vw,34px);
-line-height:1.8;
-}
-
-.quote p{
-margin-top:25px;
-color:#b38b3a;
-letter-spacing:4px;
-font-size:12px;
+ max-width:850px;
+ margin:40px auto;
+ padding:45px 25px;
+ border-top:1px solid var(--gold);
+ border-bottom:1px solid var(--gold);
+ font-family:'Cinzel';
+ font-size:clamp(19px,4vw,30px);
+ line-height:1.9;
 }
 
 /* FOOTER */
 
 footer{
-padding:45px 15px;
-text-align:center;
-border-top:1px solid #92702f;
-color:#968b70;
-line-height:2.5;
-font-size:12px;
+ text-align:center;
+ padding:55px 20px;
+ border-top:1px solid var(--line);
+ background:#07080a;
 }
 
-footer h3{
-font-family:'Cinzel',serif;
-font-size:22px;
-letter-spacing:3px;
-margin-bottom:15px;
+footer h2{
+ font-family:'Orbitron';
+ font-size:20px;
+ letter-spacing:3px;
 }
 
-/* SCROLL ANIMATION */
+footer p{
+ font-size:10px;
+ color:#888;
+ margin-top:15px;
+ letter-spacing:2px;
+}
+
+/* REVEAL */
 
 .reveal{
-opacity:0;
-transform:translateY(45px);
-transition:opacity 1s ease,transform 1s ease;
+ opacity:0;
+ transform:translateY(35px);
+ transition:1s;
 }
 
 .reveal.show{
-opacity:1;
-transform:translateY(0);
+ opacity:1;
+ transform:translateY(0);
 }
 
 /* MOBILE */
 
-@media(max-width:600px){
+@media(max-width:750px){
 
 header{
-padding:18px 8px;
-}
-
-.logo{
-letter-spacing:2px;
+ flex-direction:column;
 }
 
 nav{
-gap:13px;
+ justify-content:center;
+ gap:15px;
 }
 
 nav a{
-font-size:10px;
-}
-
-.hero{
-min-height:85vh;
-}
-
-.hero h1{
-letter-spacing:2px;
-}
-
-.intro{
-font-size:13px;
-}
-
-.card{
-padding:30px 16px;
-}
-
-.team-grid{
-gap:10px;
-}
-
-.friend{
-padding:27px 7px;
-}
-
-.member-name{
-font-size:17px;
-letter-spacing:1px;
-}
-
-.member-number{
-font-size:24px;
-}
-
-.friend p{
-font-size:9px;
-letter-spacing:1px;
-}
-
-.car-box img{
-height:auto;
+ font-size:9px;
 }
 
 section{
-padding:65px 15px;
+ padding:70px 18px;
 }
 
-.urdu{
-font-size:19px;
+.hero{
+ min-height:85vh;
+}
+
+.about-box{
+ padding:30px 20px;
+}
+
+.hero-circle{
+ width:145px;
+ height:145px;
+}
+
+.hero-circle span{
+ font-size:43px;
 }
 
 }
 
 @media(prefers-reduced-motion:reduce){
-
-*{
-animation:none!important;
-scroll-behavior:auto!important;
-transition:none!important;
+ *,*:before,*:after{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+ }
 }
-
-}
-
 </style>
-
 </head>
 
 <body>
 
 <canvas id="particles"></canvas>
 
-<!-- PASSWORD SCREEN -->
+<!-- INTRO -->
 
-<div id="lockScreen">
+<div id="intro">
+ <div class="intro-content">
 
-<div class="lock-box">
+  <div class="emblem">
+   <span class="gold">007</span>
+  </div>
 
-<div class="lock-logo gold-text">
-SHAHZAD OFFICIAL 007
+  <h1 class="intro-title gold">SHAHZAD OFFICIAL</h1>
+
+  <p class="intro-sub">PRIVATE ELITE DIGITAL WORLD</p>
+
+  <button class="enter-btn" onclick="enterWebsite()">
+   ENTER MY WORLD
+  </button>
+
+ </div>
 </div>
 
-<div class="lock-sub">
-PRIVATE DIGITAL WORLD
-</div>
+<!-- WEBSITE -->
 
-<h3 style="color:#e9cb79;margin-bottom:22px;font-family:Cinzel">
-WELCOME TO MY WORLD
-</h3>
-
-<input
-type="password"
-id="password"
-placeholder="ENTER PASSWORD"
->
-
-<button class="unlock-btn" onclick="unlock()">
-UNLOCK MY WORLD
-</button>
-
-<div id="error"></div>
-
-<p style="margin-top:30px;color:#756846;font-size:10px;letter-spacing:2px">
-EXCLUSIVE EXPERIENCE 007
-</p>
-
-</div>
-
-</div>
-
-
-<!-- MAIN WEBSITE -->
-
-<div id="website" style="display:none">
+<div id="website">
 
 <header>
 
-<div class="logo gold-text">
-SHAHZAD OFFICIAL 007
-</div>
+ <div class="brand gold">
+  SHAHZAD 007
+  <small>OFFICIAL DIGITAL WORLD</small>
+ </div>
 
-<!-- PAKISTAN / UK TIME -->
-
-<div class="time-box">
-
-<button id="timeButton" onclick="changeTime()">
-PAKISTAN STANDARD TIME
-</button>
-
-<div id="clock">
-Loading Time...
-</div>
-
-</div>
-
-<nav>
-
-<a href="#home">HOME</a>
-<a href="#about">ABOUT</a>
-<a href="#team">TEAM</a>
-<a href="#freefire">FREE FIRE</a>
-<a href="#social">SOCIAL</a>
-<a href="#vision">VISION</a>
-
-</nav>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#ai">AI ASSISTANT</a>
+  <a href="#secret">SECRET</a>
+  <a href="#gaming">GAMING</a>
+  <a href="#social">SOCIAL</a>
+ </nav>
 
 </header>
 
+<!-- HERO -->
 
-<!-- HOME -->
+<section class="hero" id="home">
 
-<div class="hero" id="home">
+ <div class="hero-circle">
+  <span class="gold">007</span>
+ </div>
 
-<div class="small">
-THE OFFICIAL DIGITAL WORLD
-</div>
+ <p class="section-tag">WELCOME TO THE ELITE WORLD</p>
 
-<div class="line"></div>
+ <h1 class="gold">SHAHZAD AHMAD</h1>
 
-<h1 class="gold-text">
-SHAHZAD
-</h1>
+ <p class="hero-label">OWNER • FOUNDER • DIGITAL CREATOR</p>
 
-<div class="line"></div>
+ <div class="urdu">
+ لاکھ کمی ہوں گی میرے اندر،<br>
+ مگر اس دل نے کبھی کسی کا بُرا نہیں سوچا۔
+ </div>
 
-<div class="urdu">
-لاکھ کمی ہوں گی میرے اندر،<br>
-مگر اس دل نے کبھی کسی کا بُرا نہیں سوچا۔
-</div>
+ <p class="description" style="margin-top:25px">
+ Welcome to my private digital world.
+ A world of technology, ambition, creativity
+ and a vision beyond limits.
+ </p>
 
-<p class="intro animated-text">
-Welcome to my personal digital world.
-A place of ambition, creativity, technology
-and extraordinary ideas.
-</p>
+ <div class="hero-buttons">
+  <a href="#about" class="btn">DISCOVER ME</a>
+  <a href="#ai" class="btn">MEET MY AI</a>
+ </div>
 
-<a href="#about" class="button">
-DISCOVER MY WORLD
-</a>
+ <div class="clock-card">
 
-</div>
+  <button onclick="changeTime()" id="timeButton">
+   PAKISTAN STANDARD TIME
+  </button>
 
+  <div id="clock">00:00:00</div>
+  <div id="date"></div>
+
+ </div>
+
+</section>
 
 <!-- ABOUT -->
 
 <section id="about" class="reveal">
 
-<h2 class="heading gold-text">
-ABOUT <span>ME</span>
-</h2>
+ <p class="section-tag">BEHIND THE IDENTITY</p>
+ <h2 class="heading gold">ABOUT ME</h2>
 
-<div class="card">
+ <div class="about-box">
 
-<h3 class="gold-text">
-SHAHZAD — OWNER & FOUNDER
-</h3>
+  <h3 class="gold">SHAHZAD AHMAD</h3>
 
-<p>
-I am Shahzad, a passionate technology lover
-with an interest in digital creativity,
-modern technology and web development.
+  <p>
+   I am Shahzad, a technology enthusiast
+   and creative thinker.
 
-I believe in respect, loyalty, friendship
-and continuous learning.
+   I have a strong interest in Artificial Intelligence,
+   web development, digital creativity and modern technology.
 
-My goal is to build something unique
-and create my own identity in the digital world.
-</p>
+   I believe in respect, loyalty, hard work
+   and continuous learning.
 
-</div>
+   My vision is to build something unique
+   and create an identity that speaks through its work.
+  </p>
 
-</section>
-
-
-<!-- TEAM -->
-
-<section id="team" class="reveal">
-
-<h2 class="heading gold-text">
-MY <span>TEAM</span>
-</h2>
-
-<div class="card">
-
-<div class="team-title gold-text">
-CB_ICS CLASS GROUP
-</div>
-
-<p style="margin-bottom:35px">
-FOUR MEMBERS • ONE FRIENDSHIP
-</p>
-
-<div class="team-grid">
-
-<div class="friend">
-
-<div class="member-number gold-text">
-01
-</div>
-
-<h3 class="member-name">
-SHAHZAD
-</h3>
-
-<p>OWNER & FOUNDER</p>
-
-</div>
-
-
-<div class="friend">
-
-<div class="member-number gold-text">
-02
-</div>
-
-<h3 class="member-name">
-RASHID
-</h3>
-
-<p>TEAM MEMBER</p>
-
-</div>
-
-
-<div class="friend">
-
-<div class="member-number gold-text">
-03
-</div>
-
-<h3 class="member-name">
-HAMAD
-</h3>
-
-<p>TEAM MEMBER</p>
-
-</div>
-
-
-<div class="friend">
-
-<div class="member-number gold-text">
-04
-</div>
-
-<h3 class="member-name">
-AHAD
-</h3>
-
-<p>TEAM MEMBER</p>
-
-</div>
-
-</div>
-
-</div>
+ </div>
 
 </section>
 
+<!-- SKILLS -->
 
-<!-- FREE FIRE -->
+<section class="reveal">
 
-<section id="freefire" class="reveal">
+ <p class="section-tag">MY ABILITIES</p>
+ <h2 class="heading gold">DIGITAL SKILLS</h2>
 
-<h2 class="heading gold-text">
-FREE <span>FIRE</span>
-</h2>
+ <p class="description">
+  Exploring technology and developing new abilities.
+ </p>
 
-<div class="card">
+ <div style="max-width:650px;margin:40px auto">
 
-<h3 class="gold-text">
-GAMING PROFILE
-</h3>
+  <div class="skill">
+   <div class="skill-info">
+    <span>AI EXPLORATION</span>
+    <span>85%</span>
+   </div>
+   <div class="bar"><span data-width="85%"></span></div>
+  </div>
 
-<p>MY FREE FIRE ID</p>
+  <div class="skill">
+   <div class="skill-info">
+    <span>WEB DEVELOPMENT</span>
+    <span>75%</span>
+   </div>
+   <div class="bar"><span data-width="75%"></span></div>
+  </div>
 
-<div class="game-id gold-text">
-13969506580
-</div>
+  <div class="skill">
+   <div class="skill-info">
+    <span>DIGITAL CREATIVITY</span>
+    <span>80%</span>
+   </div>
+   <div class="bar"><span data-width="80%"></span></div>
+  </div>
 
-<p>
-PASSION • SKILL • GAME ON
-</p>
+  <div class="skill">
+   <div class="skill-info">
+    <span>TECHNOLOGY</span>
+    <span>90%</span>
+   </div>
+   <div class="bar"><span data-width="90%"></span></div>
+  </div>
 
-</div>
+ </div>
 
 </section>
 
+<!-- AI ASSISTANT -->
+
+<section id="ai" class="reveal">
+
+ <p class="section-tag">INTELLIGENCE SYSTEM</p>
+ <h2 class="heading gold">007 AI ASSISTANT</h2>
+
+ <p class="description">
+  Welcome to the personal AI interface of Shahzad Official 007.
+ </p>
+
+ <div class="ai-box">
+
+  <div class="ai-head">
+   <h3>007 INTELLIGENCE</h3>
+   <span class="online">DEMO MODE</span>
+  </div>
+
+  <div id="chat">
+
+   <div class="message bot">
+    Welcome to 007 AI Assistant.
+    I am your demo assistant. How can I help you?
+   </div>
+
+  </div>
+
+  <div class="chat-input">
+   <input id="chatInput" type="text"
+   placeholder="Type your message...">
+
+   <button onclick="sendMessage()">SEND</button>
+  </div>
+
+ </div>
+
+ <p class="description" style="margin-top:20px">
+  This is a demo interface. A secure AI API backend
+  is required for real AI conversations.
+ </p>
+
+</section>
+
+<!-- SECRET -->
+
+<section id="secret" class="reveal">
+
+ <p class="section-tag">RESTRICTED ACCESS</p>
+ <h2 class="heading gold">SECRET 007 ZONE</h2>
+
+ <p class="description">
+  A private digital space for exclusive content.
+ </p>
+
+ <div class="secret-box">
+
+  <h3 class="gold" style="font-family:Cinzel">
+   ACCESS CONTROL
+  </h3>
+
+  <input type="password" id="secretPassword"
+  placeholder="ENTER SECRET PASSWORD">
+
+  <br>
+
+  <button onclick="openSecret()">ACCESS DASHBOARD</button>
+
+  <div id="secretContent">
+
+   <h3 class="gold">WELCOME TO YOUR DASHBOARD</h3>
+
+   <p>
+    SHAHZAD OFFICIAL 007<br><br>
+    Your personal digital headquarters.<br>
+    Stay focused. Keep learning. Build your future.
+   </p>
+
+  </div>
+
+  <p id="secretError" style="color:#ff7777;margin-top:15px"></p>
+
+ </div>
+
+</section>
+
+<!-- GAMING -->
+
+<section id="gaming" class="reveal">
+
+ <p class="section-tag">GAMING IDENTITY</p>
+ <h2 class="heading gold">FREE FIRE</h2>
+
+ <div class="grid">
+
+  <div class="card">
+
+   <div class="card-number gold">007</div>
+
+   <h3 class="gold">MR AHMAD</h3>
+
+   <p>MY FREE FIRE UID</p>
+
+   <div class="game-id gold">13969506580</div>
+
+   <p>PASSION • SKILL • GAME ON</p>
+
+  </div>
+
+ </div>
+
+</section>
 
 <!-- SOCIAL -->
 
 <section id="social" class="reveal">
 
-<h2 class="heading gold-text">
-MY <span>SOCIAL WORLD</span>
-</h2>
+ <p class="section-tag">CONNECT WITH ME</p>
+ <h2 class="heading gold">SOCIAL WORLD</h2>
 
-<div class="card">
+ <div class="grid">
 
-<h3 class="gold-text">
-FOLLOW MY JOURNEY
-</h3>
+  <div class="card">
 
-<p>
-Connect with me on social media.
-</p>
+   <div class="card-number gold">01</div>
 
-<div class="socials">
+   <h3 class="gold">TIKTOK</h3>
 
-<a
-class="social"
-href="https://www.tiktok.com/@rana.editor33"
-target="_blank"
-rel="noopener noreferrer"
->
-TIKTOK
-</a>
+   <p>Follow my creative journey.</p>
 
-</div>
+   <a class="social-link"
+   href="https://www.tiktok.com/@rana.editor33"
+   target="_blank"
+   rel="noopener noreferrer">
+    VISIT MY TIKTOK
+   </a>
 
-</div>
+  </div>
+
+  <div class="card">
+
+   <div class="card-number gold">02</div>
+
+   <h3 class="gold">COMING SOON</h3>
+
+   <p>Something special is on the way.</p>
+
+  </div>
+
+ </div>
 
 </section>
 
-
-<!-- BMW FULL CAR PHOTO -->
+<!-- BMW -->
 
 <section class="reveal">
 
-<div class="car-box">
+ <p class="section-tag">AUTOMOTIVE ELEGANCE</p>
+ <h2 class="heading gold">BMW COLLECTION</h2>
 
-<img
-src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&fm=jpg&q=85&w=1800"
-alt="Full red BMW sports car"
-loading="lazy"
->
+ <div class="car-box">
 
-</div>
+  <img
+   src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&fm=jpg&q=85&w=1800"
+   alt="Red BMW sports car"
+   loading="lazy"
+  >
 
-<div class="car-caption gold-text">
-BMW • THE ULTIMATE DRIVING MACHINE
-</div>
+ </div>
+
+ <p class="description" style="margin-top:20px">
+  PERFORMANCE • DESIGN • EXCELLENCE
+ </p>
 
 </section>
-
 
 <!-- VISION -->
 
-<section id="vision" class="reveal">
-
-<h2 class="heading gold-text">
-MY <span>VISION</span>
-</h2>
-
-<div class="quote">
-
-<h2 class="gold-text">
-"Greatness is not about being known by everyone.
-It is about creating something that speaks for you."
-</h2>
-
-<p>
-SHAHZAD OFFICIAL 007
-</p>
-
-</div>
-
-</section>
-
-
-<!-- END -->
-
 <section class="reveal">
 
-<div class="card">
+ <p class="section-tag">THE MINDSET</p>
+ <h2 class="heading gold">MY VISION</h2>
 
-<h3 class="gold-text">
-THE JOURNEY HAS JUST BEGUN
-</h3>
+ <div class="quote gold">
+  "Greatness is not about being known by everyone.
+  It is about creating something that speaks for you."
+ </div>
 
-<p>
-Never stop learning.<br>
-Never stop improving.<br>
-Never stop creating.<br><br>
-
-Your dreams deserve your dedication.
-Your future deserves your hard work.
-</p>
-
-</div>
+ <p class="section-tag">SHAHZAD OFFICIAL 007</p>
 
 </section>
-
-
-<!-- FOOTER -->
 
 <footer>
 
-<h3 class="gold-text">
-SHAHZAD OFFICIAL 007
-</h3>
+ <h2 class="gold">SHAHZAD OFFICIAL 007</h2>
 
-<p>
-OWNER & FOUNDER • CB_ICS CLASS GROUP
-</p>
+ <p>OWNER & FOUNDER</p>
 
-<p>
-TECHNOLOGY LOVER | DIGITAL CREATOR
-</p>
+ <p>TECHNOLOGY LOVER | DIGITAL CREATOR</p>
 
-<p>
-DESIGNED WITH VISION & CREATIVITY
-</p>
+ <p>DESIGNED WITH VISION & CREATIVITY</p>
 
-<p>
-COPYRIGHT © 2026 SHAHZAD OFFICIAL
-</p>
+ <p>COPYRIGHT © 2026 SHAHZAD OFFICIAL</p>
 
 </footer>
 
 </div>
 
-
 <script>
 
-/* PASSWORD */
+/* INTRO */
 
-function unlock(){
+function enterWebsite(){
 
-let pass=document.getElementById("password").value;
+ document.getElementById("intro").style.opacity="0";
 
-if(pass==="Shahzad445"){
+ setTimeout(()=>{
 
-document.getElementById("lockScreen").style.display="none";
+  document.getElementById("intro").style.display="none";
+  document.getElementById("website").style.display="block";
 
-document.getElementById("website").style.display="block";
+  window.scrollTo(0,0);
 
-window.scrollTo(0,0);
-
-}else{
-
-document.getElementById("error").innerText=
-"WRONG PASSWORD! PLEASE TRY AGAIN.";
+ },900);
 
 }
 
-}
+/* CLOCK */
 
-document.getElementById("password").addEventListener("keypress",function(e){
-
-if(e.key==="Enter"){
-unlock();
-}
-
-});
-
-
-/* PAKISTAN AND UK TIME */
-
-let currentZone="Pakistan";
+let zone="Pakistan";
 
 function changeTime(){
 
-let btn=document.getElementById("timeButton");
+ zone=zone==="Pakistan"?"UK":"Pakistan";
 
-if(currentZone==="Pakistan"){
+ document.getElementById("timeButton").innerText=
+ zone==="Pakistan"
+ ?"PAKISTAN STANDARD TIME"
+ :"UNITED KINGDOM TIME";
 
-currentZone="UK";
-
-btn.innerText="UNITED KINGDOM TIME";
-
-}else{
-
-currentZone="Pakistan";
-
-btn.innerText="PAKISTAN STANDARD TIME";
-
-}
-
-updateClock();
+ updateClock();
 
 }
 
 function updateClock(){
 
-let zone=currentZone==="Pakistan"
-?"Asia/Karachi"
-:"Europe/London";
+ let timezone=zone==="Pakistan"
+ ?"Asia/Karachi"
+ :"Europe/London";
 
-let time=new Intl.DateTimeFormat("en-GB",{
+ let now=new Date();
 
-timeZone:zone,
-hour:"2-digit",
-minute:"2-digit",
-second:"2-digit",
-hour12:true
+ document.getElementById("clock").innerText=
+ new Intl.DateTimeFormat("en-GB",{
+  timeZone:timezone,
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
+  hour12:true
+ }).format(now);
 
-}).format(new Date());
-
-let date=new Intl.DateTimeFormat("en-GB",{
-
-timeZone:zone,
-day:"2-digit",
-month:"long",
-year:"numeric"
-
-}).format(new Date());
-
-document.getElementById("clock").innerText=
-date+" | "+time;
+ document.getElementById("date").innerText=
+ new Intl.DateTimeFormat("en-GB",{
+  timeZone:timezone,
+  day:"2-digit",
+  month:"long",
+  year:"numeric"
+ }).format(now);
 
 }
 
 setInterval(updateClock,1000);
-
 updateClock();
 
+/* AI DEMO */
 
-/* GOLDEN PARTICLES */
+function sendMessage(){
+
+ let input=document.getElementById("chatInput");
+ let message=input.value.trim();
+
+ if(!message)return;
+
+ addMessage(message,"user");
+
+ input.value="";
+
+ let reply="Welcome to SHAHZAD OFFICIAL 007. This is a demo assistant. Connect a secure AI backend to enable intelligent answers.";
+
+ let lower=message.toLowerCase();
+
+ if(lower.includes("hello")||lower.includes("hi")){
+  reply="Hello! Welcome to Shahzad Official 007. How can I help you?";
+ }
+
+ else if(lower.includes("name")){
+  reply="This is Shahzad Ahmad's official digital world.";
+ }
+
+ else if(lower.includes("007")){
+  reply="007 stands for the exclusive digital identity of Shahzad Ahmad.";
+ }
+
+ else if(lower.includes("free fire")){
+  reply="MR AHMAD — Free Fire UID: 13969506580.";
+ }
+
+ else if(lower.includes("website")){
+  reply="Welcome to the new VIP digital world of Shahzad Official 007.";
+ }
+
+ setTimeout(()=>{
+  addMessage(reply,"bot");
+ },500);
+
+}
+
+function addMessage(text,type){
+
+ let chat=document.getElementById("chat");
+
+ let div=document.createElement("div");
+
+ div.className="message "+type;
+
+ div.textContent=text;
+
+ chat.appendChild(div);
+
+ chat.scrollTop=chat.scrollHeight;
+
+}
+
+document.getElementById("chatInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+
+/* SECRET DASHBOARD */
+
+function openSecret(){
+
+ let pass=document.getElementById("secretPassword").value;
+
+ if(pass==="007Secret"){
+
+  document.getElementById("secretContent").style.display="block";
+
+  document.getElementById("secretError").innerText="";
+
+ }else{
+
+  document.getElementById("secretError").innerText=
+  "ACCESS DENIED — INVALID PASSWORD";
+
+ }
+
+}
+
+/* PARTICLES */
 
 const canvas=document.getElementById("particles");
-
 const ctx=canvas.getContext("2d");
 
 let particles=[];
 
-function resize(){
+function resizeCanvas(){
 
-canvas.width=window.innerWidth;
-
-canvas.height=window.innerHeight;
-
-}
-
-window.addEventListener("resize",resize);
-
-resize();
-
-function createParticles(){
-
-particles=[];
-
-for(let i=0;i<75;i++){
-
-particles.push({
-
-x:Math.random()*canvas.width,
-
-y:Math.random()*canvas.height,
-
-size:Math.random()*2+0.5,
-
-speed:Math.random()*0.5+0.15,
-
-opacity:Math.random()*0.7+0.2
-
-});
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
 
 }
 
-}
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
 
-createParticles();
+for(let i=0;i<65;i++){
 
-function animate(){
+ particles.push({
 
-ctx.clearRect(0,0,canvas.width,canvas.height);
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  size:Math.random()*2+0.4,
+  speed:Math.random()*0.4+0.1,
+  opacity:Math.random()*0.6+0.2
 
-particles.forEach(p=>{
-
-p.y-=p.speed;
-
-if(p.y<0){
-
-p.y=canvas.height;
-
-p.x=Math.random()*canvas.width;
+ });
 
 }
 
-ctx.beginPath();
+function animateParticles(){
 
-ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+ ctx.clearRect(0,0,canvas.width,canvas.height);
 
-ctx.fillStyle="rgba(224,183,83,"+p.opacity+")";
+ particles.forEach(p=>{
 
-ctx.shadowBlur=15;
+  p.y-=p.speed;
 
-ctx.shadowColor="#d4af37";
+  if(p.y<0){
+   p.y=canvas.height;
+   p.x=Math.random()*canvas.width;
+  }
 
-ctx.fill();
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
 
-});
+  ctx.fillStyle=`rgba(220,185,105,${p.opacity})`;
 
-requestAnimationFrame(animate);
+  ctx.shadowBlur=12;
+  ctx.shadowColor="#d6b46a";
 
-}
+  ctx.fill();
 
-animate();
+ });
 
-
-/* SCROLL ANIMATION */
-
-const observer=new IntersectionObserver((entries)=>{
-
-entries.forEach(entry=>{
-
-if(entry.isIntersecting){
-
-entry.target.classList.add("show");
+ requestAnimationFrame(animateParticles);
 
 }
 
-});
+animateParticles();
 
-},{threshold:0.12});
+/* SCROLL REVEAL */
+
+const observer=new IntersectionObserver(entries=>{
+
+ entries.forEach(entry=>{
+
+  if(entry.isIntersecting){
+
+   entry.target.classList.add("show");
+
+   entry.target.querySelectorAll(".bar span").forEach(bar=>{
+    bar.style.width=bar.dataset.width;
+   });
+
+  }
+
+ });
+
+},{threshold:.12});
 
 document.querySelectorAll(".reveal").forEach(el=>{
-
-observer.observe(el);
-
+ observer.observe(el);
 });
 
 </script>
