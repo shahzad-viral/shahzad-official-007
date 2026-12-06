@@ -3,460 +3,322 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#030712">
-<title>SHAHZAD OFFICIAL 007</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>AURA 007 Cyber Security Suite</title>
 
 <style>
-:root{
---bg:#030712;--card:#0a1428;--card2:#101e38;
---text:#f0f7ff;--muted:#9aacc8;
---blue:#168cff;--blue2:#00d4ff;--blue3:#0753b5;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}
 body{
-font-family:system-ui,sans-serif;background:var(--bg);
-color:var(--text);overflow-x:hidden;line-height:1.6;
+ margin:0;background:#090b10;color:#f5f5f5;
+ font-family:Arial,sans-serif;
 }
-body::before,body::after{
-content:"";position:fixed;width:450px;height:450px;
-border-radius:50%;filter:blur(120px);opacity:.2;
-z-index:-2;background:var(--blue);
-animation:float 14s ease-in-out infinite;
+header{
+ padding:25px 18px;text-align:center;
+ background:linear-gradient(135deg,#171a22,#08090c);
+ border-bottom:1px solid #b99748;
 }
-body::before{top:-160px;left:-150px}
-body::after{bottom:-150px;right:-150px;background:var(--blue2);animation-delay:-7s}
-@keyframes float{50%{transform:translate(80px,60px) scale(1.3)}}
-@keyframes shimmer{to{background-position:250% center}}
-.gold-text{
-background:linear-gradient(90deg,#0875ff,#00d4ff,#fff,#168cff);
-background-size:250% auto;
--webkit-background-clip:text;background-clip:text;
-color:transparent;animation:shimmer 5s linear infinite;
+.logo{
+ font-size:30px;font-weight:900;
+ letter-spacing:3px;color:#e8c66e;
 }
-nav{
-position:fixed;top:0;width:100%;display:flex;
-justify-content:space-between;align-items:center;
-padding:15px 6vw;background:rgba(3,7,18,.9);
-backdrop-filter:blur(15px);z-index:100;
-border-bottom:1px solid rgba(0,145,255,.35);
-animation:slideDown .8s ease;
-}
-nav .logo{font-weight:900;letter-spacing:1px}
-nav a{color:var(--text);text-decoration:none;margin-left:16px;font-size:.9rem;transition:.3s}
-nav a:hover{color:var(--blue2)}
-@keyframes slideDown{from{transform:translateY(-100%)}to{transform:none}}
-section{
-min-height:100vh;padding:115px 6vw 65px;
-display:flex;flex-direction:column;justify-content:center;
-}
-h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:25px}
-#home{align-items:center;text-align:center}
-.crown{font-size:2.5rem;animation:bounce 2s infinite}
-@keyframes bounce{50%{transform:translateY(-12px) rotate(8deg)}}
-.avatar{
-width:140px;height:140px;border-radius:50%;
-display:grid;place-items:center;font-size:3.5rem;
-font-weight:900;margin:20px 0;color:white;
-background:linear-gradient(135deg,#00d4ff,#0753b5,#061b40);
-border:3px solid #00c8ff;
-box-shadow:0 0 25px #168cff;
-animation:pulse 2.5s infinite,pop .9s ease;
-}
-@keyframes pulse{50%{box-shadow:0 0 45px #168cff,0 0 90px #0753b5}}
-@keyframes pop{from{transform:scale(0) rotate(-180deg)}to{transform:scale(1)}}
-h1{font-size:clamp(2rem,6vw,3.8rem);animation:fadeUp 1s .2s both}
-.typing{font-size:1.15rem;color:var(--blue2);min-height:2rem;margin-top:10px}
-.typing::after{content:"|";animation:blink 1s infinite}
-@keyframes blink{50%{opacity:0}}
-.btn{
-display:inline-block;margin-top:25px;padding:13px 30px;
-border-radius:40px;text-decoration:none;color:white;
-font-weight:800;background:linear-gradient(90deg,#0753b5,#168cff,#00d4ff);
-border:1px solid #38caff;transition:.35s;cursor:pointer;
-font-size:1rem;box-shadow:0 0 18px rgba(0,145,255,.3);
-}
-.btn:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 0 30px #168cff}
-@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-.reveal{opacity:0;transform:translateY(35px);transition:all .8s ease}
-.reveal.show{opacity:1;transform:none}
-.about-box{
-background:linear-gradient(145deg,#0a1428,#101e38);
-border-radius:22px;padding:30px;max-width:850px;
-border:1px solid rgba(0,145,255,.4);transition:.4s;
-}
-.about-box:hover{transform:translateY(-7px);box-shadow:0 15px 45px rgba(0,145,255,.2)}
-.about-box p{color:var(--muted);margin-bottom:13px}
-.about-box b{color:var(--blue2)}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.tag{padding:7px 16px;border-radius:30px;font-size:.85rem;border:1px solid var(--blue);color:var(--blue2);transition:.3s}
-.tag:hover{background:var(--blue);color:white;transform:scale(1.08)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+header p{color:#aaa;font-size:12px}
+main{max-width:850px;margin:auto;padding:16px}
 .card{
-position:relative;background:linear-gradient(145deg,#0a1428,#101e38);
-border-radius:18px;padding:26px 22px;
-border:1px solid rgba(0,145,255,.2);
-transition:.35s;cursor:pointer;overflow:hidden;
-text-decoration:none;color:inherit;display:block;
+ background:#151922;border:1px solid #303542;
+ border-radius:14px;padding:18px;margin:14px 0;
 }
-.card:hover{transform:translateY(-9px) rotateX(3deg);box-shadow:0 18px 40px rgba(0,145,255,.2);border-color:var(--blue2)}
-.card .icon{font-size:2.2rem;margin-bottom:10px;display:inline-block;transition:.4s}
-.card:hover .icon{transform:scale(1.25) rotate(10deg)}
-.card h3{margin-bottom:6px}
-.card p{color:var(--muted);font-size:.9rem}
-.soon{display:inline-block;margin-top:10px;font-size:.7rem;color:var(--blue2);border:1px dashed var(--blue);padding:3px 10px;border-radius:20px}
-.vip{border:1px solid var(--blue);box-shadow:inset 0 0 20px rgba(0,145,255,.1)}
-.vip:hover{box-shadow:0 0 30px rgba(0,145,255,.4)}
-.badge{
-position:absolute;top:12px;right:12px;font-size:.7rem;
-font-weight:800;padding:3px 10px;border-radius:20px;
-color:white;background:linear-gradient(90deg,#0753b5,#00d4ff);
-box-shadow:0 0 15px #168cff;z-index:2;
+h2{font-size:17px;color:#e8c66e;margin-top:0}
+input,button{
+ width:100%;padding:13px;margin-top:10px;
+ border-radius:8px;border:1px solid #414858;
+ font-size:15px;
 }
-#checker .box{
-background:linear-gradient(145deg,#0a1428,#101e38);
-border:1px solid rgba(0,145,255,.4);
-border-radius:20px;padding:26px;max-width:900px;
-box-shadow:0 0 40px rgba(0,145,255,.08);
+input{background:#090d15;color:white}
+button{
+ background:#d9b75f;color:#101010;
+ font-weight:bold;border:0;cursor:pointer;
 }
-.meta{color:var(--muted);font-size:.9rem;margin-bottom:18px}
-.q{margin:22px 0;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.08)}
-.q h4{margin-bottom:10px}
-.q h4 span{color:var(--blue2)}
-.opt{
-display:block;padding:9px 12px;margin:6px 0;
-border:1px solid rgba(255,255,255,.1);
-border-radius:10px;cursor:pointer;transition:.25s;
-}
-.opt:hover{border-color:var(--blue);background:rgba(0,145,255,.08)}
-.opt input{margin-right:10px;accent-color:var(--blue)}
-textarea{
-width:100%;min-height:85px;background:#030712;
-color:var(--text);border:1px solid rgba(0,145,255,.4);
-border-radius:10px;padding:12px;font:inherit;resize:vertical;
-}
-textarea:focus{outline:none;border-color:var(--blue2);box-shadow:0 0 12px rgba(0,145,255,.3)}
-.fb{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:.9rem;animation:fadeUp .5s ease}
-.fb.ok{background:rgba(50,200,120,.12);border:1px solid #32c878}
-.fb.bad{background:rgba(255,90,90,.1);border:1px solid #ff5a5a}
-.fb.part{background:rgba(0,145,255,.1);border:1px solid var(--blue)}
-.fb small{display:block;color:var(--muted);margin-top:5px}
+button:active{transform:scale(.98)}
 .result{
-margin-top:20px;text-align:center;padding:22px;
-border-radius:16px;border:1px solid var(--blue);
-background:rgba(0,145,255,.08);
-display:none;animation:fadeUp .6s ease;
+ margin-top:12px;padding:12px;
+ background:#0b1018;border-radius:8px;
+ color:#e8c66e;overflow-wrap:anywhere;
 }
-.result .score{font-size:2.6rem;font-weight:900}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
-.btn.alt{background:transparent;color:var(--blue2);border:1px solid var(--blue);animation:none}
-footer{text-align:center;padding:30px;color:var(--muted);font-size:.9rem;border-top:1px solid rgba(0,145,255,.2)}
-.dot{
-position:fixed;bottom:-10px;border-radius:50%;
-background:rgba(0,190,255,.7);z-index:-1;
-animation:rise linear infinite;pointer-events:none;
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;
 }
-@keyframes rise{to{transform:translateY(-110vh);opacity:0}}
-@media(max-width:600px){
-nav{padding:12px 3vw}
-nav .logo{font-size:.85rem}
-nav a{margin-left:8px;font-size:.75rem}
-section{padding-left:5vw;padding-right:5vw}
-.about-box{padding:22px}
-#checker .box{padding:17px}
+.small{
+ background:#202633;color:#eee;
+ border:1px solid #444;
 }
-@media(prefers-reduced-motion:reduce){
-*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+footer{text-align:center;color:#777;padding:25px}
+.hidden{display:none}
+nav{
+ display:flex;gap:8px;overflow-x:auto;
+ padding:10px 0;
+}
+nav button{
+ min-width:105px;background:#202633;
+ color:white;border:1px solid #555;
+}
+nav button.active{background:#d9b75f;color:#111}
+@media(max-width:400px){
+ .grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-<div class="logo gold-text">SHAHZAD 007</div>
-<div>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#tools">Tools</a>
-<a href="#checker">Checker</a>
+<header>
+ <div class="logo">AURA 007</div>
+ <p>CYBER SECURITY SUITE | ANDROID EDITION</p>
+ <p>LEARN • ANALYZE • PROTECT</p>
+</header>
+
+<main>
+
+<div class="card">
+ <h2>SECURITY DASHBOARD</h2>
+ <p>Welcome to your personal cybersecurity toolkit.</p>
+ <div class="grid">
+  <div class="result">06<br>Security Tools</div>
+  <div class="result">V1.0<br>Software Version</div>
+ </div>
 </div>
+
+<nav>
+ <button class="active" onclick="showTool('password',this)">Password</button>
+ <button onclick="showTool('ip',this)">IP</button>
+ <button onclick="showTool('url',this)">URL</button>
+ <button onclick="showTool('hash',this)">File Hash</button>
+ <button onclick="showTool('safety',this)">Safety</button>
+ <button onclick="showTool('report',this)">Reports</button>
 </nav>
 
-<section id="home">
-<div class="crown">👑</div>
-<div class="avatar">S</div>
-<h1 class="gold-text">SHAHZAD OFFICIAL 007</h1>
-<div class="typing" id="typing"></div>
-<a class="btn" href="#about">ABOUT ME ✨</a>
+<!-- PASSWORD TOOL -->
+<section id="password" class="tool card">
+ <h2>01 / PASSWORD STRENGTH CHECKER</h2>
+ <p>Use a fictional sample password, never your real password.</p>
+ <input id="pass" type="password"
+ placeholder="Enter sample password">
+ <button onclick="checkPassword()">ANALYZE PASSWORD</button>
+ <div id="passResult" class="result">Waiting for input...</div>
 </section>
 
-<section id="about">
-<h2 class="reveal gold-text">👑 About Me</h2>
-<div class="about-box reveal">
-<p>Hi, I'm <b>Shahzad Ahmad</b>, and this is my personal website.</p>
-<p>I create <b>Baby Animation Shorts</b> on YouTube, and my goal is to get one of my videos to <b>1 Million Views!</b></p>
-<p>Here I share the tools I build and my new projects. Thanks for visiting and supporting me!</p>
-<div class="tags">
-<span class="tag">YouTube Creator 🎬</span>
-<span class="tag">Animation 👶</span>
-<span class="tag">Web Builder 💻</span>
-<span class="tag">Tool Maker ⚡</span>
-</div>
-</div>
+<!-- IP TOOL -->
+<section id="ip" class="tool card hidden">
+ <h2>02 / IP ADDRESS VALIDATOR</h2>
+ <p>Validate an IPv4 address format.</p>
+ <input id="ipInput" placeholder="Example: 192.168.1.1">
+ <button onclick="checkIP()">VALIDATE IP</button>
+ <div id="ipResult" class="result">Waiting for input...</div>
 </section>
 
-<section id="tools">
-<h2 class="reveal gold-text">⚡ My Tools</h2>
-<div class="grid">
-<div class="card reveal">
-<div class="icon">🧮</div>
-<h3>Calculator</h3>
-<p>Fast and simple calculator.</p>
-<span class="soon">Coming Soon</span>
-</div>
-<div class="card reveal">
-<div class="icon">🖼️</div>
-<h3>Image Compressor</h3>
-<p>Reduce image file size.</p>
-<span class="soon">Coming Soon</span>
-</div>
-<div class="card reveal">
-<div class="icon">🔤</div>
-<h3>Word Counter</h3>
-<p>Count words and characters.</p>
-<span class="soon">Coming Soon</span>
-</div>
-<a class="card vip reveal" href="#checker">
-<span class="badge">VIP</span>
-<div class="icon">🤖</div>
-<h3>Physics Paper Checker</h3>
-<p>11th Class Physics Chapter 1. Take the test and get checked instantly.</p>
-</a>
-<div class="card vip reveal">
-<span class="badge">VIP</span>
-<div class="icon">📄</div>
-<h3>PDF Tools</h3>
-<p>Merge and convert PDFs.</p>
-<span class="soon">Coming Soon</span>
-</div>
-</div>
+<!-- URL TOOL -->
+<section id="url" class="tool card hidden">
+ <h2>03 / URL SAFETY ANALYZER</h2>
+ <p>Checks basic URL warning signs. It does not guarantee safety.</p>
+ <input id="urlInput" placeholder="https://example.com">
+ <button onclick="checkURL()">ANALYZE URL</button>
+ <div id="urlResult" class="result">Waiting for input...</div>
 </section>
 
-<section id="checker">
-<h2 class="reveal gold-text">👑 Physics Paper Checker</h2>
-<div class="box reveal">
-<div class="meta">11th Class Physics · Chapter 1: Measurements · MCQs + Short Questions</div>
-<div id="paper"></div>
-<div class="actions">
-<button class="btn" id="checkBtn">CHECK MY PAPER</button>
-<button class="btn alt" id="resetBtn">RESET ↻</button>
-</div>
-<div class="result" id="result"></div>
-</div>
+<!-- HASH TOOL -->
+<section id="hash" class="tool card hidden">
+ <h2>04 / SHA-256 FILE HASH CHECKER</h2>
+ <p>Calculate a file's SHA-256 fingerprint locally.</p>
+ <input type="file" id="fileInput">
+ <button onclick="hashFile()">CALCULATE HASH</button>
+ <div id="hashResult" class="result">No file selected.</div>
 </section>
 
-<footer>© 2026 SHAHZAD OFFICIAL 007 · All Rights Reserved 💙</footer>
+<!-- SAFETY -->
+<section id="safety" class="tool card hidden">
+ <h2>05 / CYBER SAFETY GUIDE</h2>
+ <div class="result">
+  1. Never share your OTP.<br><br>
+  2. Use unique passwords.<br><br>
+  3. Enable two-factor authentication.<br><br>
+  4. Avoid suspicious links.<br><br>
+  5. Keep your software updated.<br><br>
+  6. Never access systems without permission.
+ </div>
+</section>
+
+<!-- REPORT -->
+<section id="report" class="tool card hidden">
+ <h2>06 / SECURITY REPORTS</h2>
+ <p>Your latest tool results appear here.</p>
+ <div id="reports" class="result">
+  No reports generated yet.
+ </div>
+ <button onclick="downloadReport()">DOWNLOAD REPORT</button>
+</section>
+
+</main>
+
+<footer>
+ AURA 007 CYBER SECURITY SUITE<br>
+ Educational Security Software | Version 1.0
+</footer>
 
 <script>
-// HERO TYPING
-const lines=[
-"YouTube Creator 🎬",
-"Baby Animation Shorts 👶",
-"Web Builder 💻",
-"Welcome To My Website! 💙"
-];
-const el=document.getElementById("typing");
-let li=0,ci=0,del=false;
-function type(){
-const word=lines[li];
-el.textContent=word.slice(0,ci);
-if(!del&&ci<word.length){ci++;setTimeout(type,85)}
-else if(!del){del=true;setTimeout(type,1200)}
-else if(ci>0){ci--;setTimeout(type,40)}
-else{del=false;li=(li+1)%lines.length;setTimeout(type,300)}
-}
-type();
+let reportData=[];
 
-// SCROLL REVEAL
-const io=new IntersectionObserver(entries=>{
-entries.forEach(e=>{
-if(e.isIntersecting){
-e.target.classList.add("show");
-io.unobserve(e.target);
-}
-});
-},{threshold:.1});
-document.querySelectorAll(".reveal").forEach((r,i)=>{
-r.style.transitionDelay=(i%5)*.1+"s";
-io.observe(r);
-});
+function showTool(id,btn){
+ document.querySelectorAll(".tool").forEach(x=>{
+  x.classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
 
-// BLUE PARTICLES
-for(let i=0;i<28;i++){
-const d=document.createElement("div");
-d.className="dot";
-const s=Math.random()*5+2;
-d.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*10}s`;
-document.body.appendChild(d);
+ document.querySelectorAll("nav button").forEach(x=>{
+  x.classList.remove("active");
+ });
+ btn.classList.add("active");
 }
 
-// PHYSICS MCQS
-const MCQS=[
-{q:"Which of these is NOT a base quantity in the SI system?",opts:["Length","Mass","Force","Time"],ans:2},
-{q:"The SI unit of luminous intensity is:",opts:["Lumen","Candela","Lux","Watt"],ans:1},
-{q:"The dimensions of velocity are:",opts:["[LT⁻¹]","[LT⁻²]","[MLT⁻¹]","[L²T⁻¹]"],ans:0},
-{q:"A screw gauge has a pitch of 1 mm and 100 divisions on the circular scale. Its least count is:",opts:["0.1 mm","0.01 mm","0.001 mm","1 mm"],ans:1},
-{q:"How many significant figures are in 0.00450?",opts:["2","3","5","6"],ans:1},
-{q:"Accuracy of a measurement means:",opts:["Closeness to the true value","Closeness of repeated readings to each other","Number of digits in the reading","Size of the instrument"],ans:0}
-];
-
-const SHORTS=[
-{
-q:"What are base quantities? Give two examples.",marks:2,
-points:[
-{words:["independent","fundamental","basic","not defined","cannot be defined","other quantities","not derived"],min:1,hint:"They are independent quantities."},
-{words:["length","mass","time","temperature","current","luminous","amount of substance","metre","meter","kilogram","second"],min:2,hint:"Give two examples, e.g. length and mass."}
-],
-model:"Base quantities are independent physical quantities not defined in terms of other quantities. Examples: length and mass."
-},
-{
-q:"What is meant by the least count of an instrument?",marks:2,
-points:[
-{words:["smallest","minimum","least","lowest"],min:1,hint:"Mention the smallest value."},
-{words:["measure","reading","read","value"],min:1,hint:"It is the smallest value the instrument can measure."}
-],
-model:"Least count is the smallest value that an instrument can measure accurately."
-},
-{
-q:"Differentiate between accuracy and precision.",marks:3,
-points:[
-{words:["true value","actual value","accepted value","standard value","correct value","real value"],min:1,hint:"Accuracy means closeness to the true value."},
-{words:["repeated","repeat","reproduc","consistent","agreement between","close to each other"],min:1,hint:"Precision means closeness of repeated measurements."},
-{words:["least count","decimal place","significant figure","resolution"],min:1,hint:"Mention least count or significant figures."}
-],
-model:"Accuracy is closeness to the true value. Precision is closeness of repeated measurements to each other."
-},
-{
-q:"State any two rules for counting significant figures.",marks:2,
-points:[
-{words:["non-zero","nonzero","non zero"],min:1,hint:"All non-zero digits are significant."},
-{words:["between non","between two","sandwiched"],min:1,hint:"Zeros between non-zero digits are significant."},
-{words:["leading","before the first","on the left"],min:1,hint:"Leading zeros are not significant."},
-{words:["trailing","after the decimal","decimal point"],min:1,hint:"Trailing zeros after a decimal point are significant."}
-],
-model:"Any two: Non-zero digits are significant; zeros between non-zero digits are significant; leading zeros are not significant; trailing decimal zeros are significant."
-},
-{
-q:"Write the dimensions of force and show how you get them.",marks:2,
-points:[
-{words:["mlt-2","mlt2","kgm/s2","kgms-2","ml/t2"],min:1,hint:"Dimensions of force are [MLT⁻²]."},
-{words:["f=ma","ma","mass","acceleration"],min:1,hint:"Use F = ma."}
-],
-model:"F = ma = mass × acceleration. Therefore [F] = [MLT⁻²]."
-}
-];
-
-const paper=document.getElementById("paper");
-
-function render(){
-let h="<h3 class='gold-text'>Section A: MCQs (6 Marks)</h3>";
-MCQS.forEach((m,i)=>{
-h+=`<div class="q">
-<h4><span>Q${i+1}.</span> ${m.q}</h4>
-${m.opts.map((o,j)=>`
-<label class="opt">
-<input type="radio" name="m${i}" value="${j}">${o}
-</label>`).join("")}
-<div id="mf${i}"></div></div>`;
-});
-
-h+="<h3 class='gold-text' style='margin:26px 0 6px'>Section B: Short Questions (11 Marks)</h3>";
-
-SHORTS.forEach((s,i)=>{
-h+=`<div class="q">
-<h4><span>Q${i+1}.</span> ${s.q} <small style="color:var(--muted)">(${s.marks} marks)</small></h4>
-<textarea id="s${i}" placeholder="Write your answer here..."></textarea>
-<div id="sf${i}"></div>
-</div>`;
-});
-
-paper.innerHTML=h;
-document.getElementById("result").style.display="none";
+function saveReport(title,result){
+ const time=new Date().toLocaleString();
+ reportData.unshift({title,result,time});
+ document.getElementById("reports").textContent=
+ reportData.map(x=>
+ x.time+" | "+x.title+" | "+x.result
+ ).join("\n");
 }
 
-function compact(t){
-return t.toLowerCase()
-.replace(/[⁻−–]/g,"-")
-.replace(/²/g,"2").replace(/¹/g,"1").replace(/³/g,"3")
-.replace(/[\s\^\*·]/g,"");
+function checkPassword(){
+ const p=document.getElementById("pass").value;
+ const out=document.getElementById("passResult");
+
+ if(!p){
+  out.textContent="Enter a sample password.";
+  return;
+ }
+
+ let score=0;
+ if(p.length>=12)score++;
+ if(/[A-Z]/.test(p))score++;
+ if(/[a-z]/.test(p))score++;
+ if(/[0-9]/.test(p))score++;
+ if(/[^A-Za-z0-9]/.test(p))score++;
+
+ let strength=score>=5?"Strong":
+ score>=3?"Medium":"Weak";
+
+ out.textContent="Strength: "+strength+
+ " | Checks passed: "+score+"/5";
+
+ saveReport("Password Checker",strength);
+ document.getElementById("pass").value="";
 }
 
-function check(){
-let total=0,got=0;
+function checkIP(){
+ const ip=document.getElementById("ipInput").value.trim();
+ const parts=ip.split(".");
 
-MCQS.forEach((m,i)=>{
-total++;
-const sel=document.querySelector(`input[name="m${i}"]:checked`);
-const box=document.getElementById("mf"+i);
+ const valid=parts.length===4 &&
+ parts.every(x=>
+ /^\d{1,3}$/.test(x) &&
+ Number(x)>=0 && Number(x)<=255
+ );
 
-if(sel&&Number(sel.value)===m.ans){
-got++;
-box.innerHTML='<div class="fb ok">✔ Correct! (+1)</div>';
-}else{
-box.innerHTML=`<div class="fb bad">✘ ${sel?"Wrong":"Not attempted"}. Correct answer: <b>${m.opts[m.ans]}</b></div>`;
-}
-});
+ const result=valid?"Valid IPv4 format":"Invalid IPv4 format";
 
-SHORTS.forEach((s,i)=>{
-total+=s.marks;
-const raw=document.getElementById("s"+i).value;
-const text=raw.toLowerCase();
-const cmp=compact(raw);
-let earned=0;
-const missed=[];
-
-s.points.forEach(p=>{
-const found=p.words.some(w=>text.includes(w)||cmp.includes(compact(w)));
-if(found)earned++;
-else missed.push(p.hint);
-});
-
-earned=Math.min(earned,s.marks);
-got+=earned;
-
-const cls=earned===s.marks?"ok":earned>0?"part":"bad";
-const icon=earned===s.marks?"✔":earned>0?"◐":"✘";
-const miss=earned<s.marks&&missed.length
-?`<small>Missing: ${missed.slice(0,s.marks-earned).join(" ")}</small>`:"";
-
-document.getElementById("sf"+i).innerHTML=
-`<div class="fb ${cls}">
-${icon} ${earned} / ${s.marks} marks
-${miss}
-<small><b>Model Answer:</b> ${s.model}</small>
-</div>`;
-});
-
-const pct=Math.round(got/total*100);
-const msg=pct>=85?"Excellent Work! 🌟":
-pct>=60?"Good Job, Keep Practicing! 👍":
-"Needs More Practice! 💪";
-
-const r=document.getElementById("result");
-r.innerHTML=`
-<div class="score gold-text">${got} / ${total}</div>
-<div>${pct}% · ${msg}</div>
-<p style="color:var(--muted);margin-top:8px">Your Physics Test Result 👑</p>`;
-r.style.display="block";
-r.scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById("ipResult").textContent=result;
+ saveReport("IP Validator",result);
 }
 
-document.getElementById("checkBtn").addEventListener("click",check);
-document.getElementById("resetBtn").addEventListener("click",render);
+function checkURL(){
+ const value=document.getElementById("urlInput").value.trim();
+ const out=document.getElementById("urlResult");
 
-render();
+ try{
+  const u=new URL(value);
+
+  if(!["http:","https:"].includes(u.protocol) ||
+     !u.hostname || u.username || u.password){
+   throw new Error("Invalid URL");
+  }
+
+  let warnings=[];
+
+  if(u.protocol!=="https:")
+   warnings.push("HTTPS not detected");
+
+  if(u.hostname.includes("xn--"))
+   warnings.push("Internationalized domain");
+
+  if(u.hostname.split(".").length>5)
+   warnings.push("Many subdomains");
+
+  const result=warnings.length?
+   warnings.join("; "):
+   "No listed warning signs found.";
+
+  out.textContent=result+
+   " This is not a full security scan.";
+
+  saveReport("URL Analyzer",result);
+
+ }catch(e){
+  out.textContent="Invalid URL. Enter a valid HTTP/HTTPS address.";
+ }
+}
+
+async function hashFile(){
+ const file=document.getElementById("fileInput").files[0];
+ const out=document.getElementById("hashResult");
+
+ if(!file){
+  out.textContent="Choose a file first.";
+  return;
+ }
+
+ if(!window.crypto || !crypto.subtle){
+  out.textContent="Secure browser context required (HTTPS).";
+  return;
+ }
+
+ try{
+  out.textContent="Calculating...";
+  const buffer=await file.arrayBuffer();
+  const hash=await crypto.subtle.digest("SHA-256",buffer);
+
+  const hex=Array.from(new Uint8Array(hash))
+   .map(b=>b.toString(16).padStart(2,"0"))
+   .join("");
+
+  out.textContent="File: "+file.name+
+   "\nSHA-256: "+hex;
+
+  saveReport("SHA-256",file.name+" | "+hex);
+
+ }catch(e){
+  out.textContent="Could not calculate file hash.";
+ }
+}
+
+function downloadReport(){
+ if(!reportData.length){
+  alert("No reports available.");
+  return;
+ }
+
+ const content="AURA 007 SECURITY REPORT\n\n"+
+ reportData.map(x=>
+ x.time+" | "+x.title+" | "+x.result
+ ).join("\n\n");
+
+ const blob=new Blob([content],{type:"text/plain"});
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(blob);
+ link.download="AURA007-Report.txt";
+ link.click();
+ URL.revokeObjectURL(link.href);
+}
 </script>
 
 </body>
