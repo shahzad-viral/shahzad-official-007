@@ -3,810 +3,737 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>AURA 007 | SHAHZAD AHMAD</title>
 
-<title>SHAHZAD AHMAD | 007 ELITE</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
 :root{
-    --gold:#e8c66e;
-    --gold2:#a77b28;
-    --black:#050505;
-    --white:#fff5dc;
+  --bg:#080d20;
+  --panel:#111a35;
+  --panel2:#172344;
+  --cyan:#35e6ff;
+  --violet:#9b75ff;
+  --white:#f4f7ff;
+  --muted:#a8b4d0;
+  --line:rgba(255,255,255,.1);
 }
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    scroll-behavior:smooth;
-}
-
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-    background:var(--black);
-    color:white;
-    font-family:'Poppins',sans-serif;
-    overflow-x:hidden;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Poppins,sans-serif;
+  overflow-x:hidden;
 }
-
-/* BACKGROUND */
-
-body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    background:
-    radial-gradient(circle at 20% 20%,#5b42151c,transparent 40%),
-    radial-gradient(circle at 80% 70%,#d4a63b13,transparent 40%);
-    z-index:-2;
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(circle at 10% 10%,#182b59 0,transparent 35%),
+    radial-gradient(circle at 90% 40%,#25174d 0,transparent 35%),
+    linear-gradient(135deg,#080d20,#10142c);
 }
-
 #particles{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    pointer-events:none;
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
 }
-
-/* NAVBAR */
-
-nav{
-    width:100%;
-    padding:22px 8%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    position:absolute;
-    top:0;
-    z-index:10;
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1180px,92%);margin:auto}
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(8,13,32,.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
 }
-
+.nav{
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
 .logo{
-    color:var(--gold);
-    font-family:'Orbitron';
-    font-size:16px;
-    letter-spacing:3px;
+  font-family:Orbitron,sans-serif;
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet),#fff,var(--cyan));
+  background-size:300%;
+  color:transparent;
+  background-clip:text;
+  animation:gradient 5s linear infinite;
 }
-
-nav a{
-    color:#ddd;
-    text-decoration:none;
-    margin-left:20px;
-    font-size:12px;
-    transition:.3s;
-}
-
-nav a:hover{
-    color:var(--gold);
-}
-
-/* HERO */
-
+@keyframes gradient{to{background-position:300%}}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap}
+.nav-links a{font-size:12px;color:var(--muted)}
+.nav-links a:hover{color:var(--cyan)}
 .hero{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    flex-direction:column;
-    padding:120px 20px 70px;
+  min-height:510px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:90px 10px 65px;
 }
-
-.circle{
-    width:210px;
-    height:210px;
-    border:1px solid #e8c66e80;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-    margin-bottom:35px;
-    animation:float 4s ease-in-out infinite;
+.eyebrow{
+  color:var(--cyan);
+  letter-spacing:5px;
+  font-size:11px;
+  font-weight:700;
 }
-
-.circle::before{
-    content:"";
-    position:absolute;
-    inset:-12px;
-    border:2px dashed var(--gold2);
-    border-radius:50%;
-    animation:rotate 18s linear infinite;
-}
-
-.circle::after{
-    content:"";
-    position:absolute;
-    inset:-22px;
-    border:1px solid #e8c66e30;
-    border-radius:50%;
-    animation:rotate 25s linear infinite reverse;
-}
-
-.circle span{
-    font-family:'Orbitron';
-    font-size:58px;
-    font-weight:800;
-    background:linear-gradient(120deg,#fff5c4,#d6a83d,#fff);
-    background-size:200%;
-    -webkit-background-clip:text;
-    color:transparent;
-    animation:shine 4s linear infinite;
-}
-
 .hero h1{
-    font-family:'Orbitron';
-    font-size:clamp(30px,6vw,65px);
-    letter-spacing:5px;
-    background:linear-gradient(90deg,#fff4c9,#d6a83d,#fff,#a77b28);
-    background-size:300%;
-    -webkit-background-clip:text;
-    color:transparent;
-    animation:shine 5s linear infinite;
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(38px,8vw,85px);
+  line-height:1.2;
+  margin:20px 0;
+  background:linear-gradient(90deg,#fff,var(--cyan),var(--violet),#fff);
+  background-size:300%;
+  color:transparent;
+  background-clip:text;
+  animation:gradient 6s linear infinite;
+  text-shadow:0 0 35px #35e6ff22;
 }
-
-.subtitle{
-    color:#aaa;
-    letter-spacing:5px;
-    font-size:12px;
-    margin-top:15px;
-}
-
-.poetry{
-    margin-top:35px;
-    color:#f1d58e;
-    font-family:'Noto Nastaliq Urdu';
-    font-size:19px;
-    line-height:2.5;
-}
-
-.timebox{
-    margin-top:30px;
-    border:1px solid #b18b40;
-    padding:14px 25px;
-    border-radius:40px;
-    background:#ffffff08;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.timebox:hover{
-    box-shadow:0 0 25px #d4af3750;
-}
-
-#clock{
-    color:var(--gold);
-    font-family:'Orbitron';
-    font-size:20px;
-}
-
-#timezone{
-    font-size:10px;
-    letter-spacing:3px;
-    color:#aaa;
-    margin-top:5px;
-}
-
-.hint{
-    font-size:10px;
-    color:#777;
-    margin-top:8px;
-}
-
-/* BUTTON */
-
+.hero p{color:var(--muted);max-width:650px;margin:auto;line-height:1.9}
+.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{
-    display:inline-block;
-    margin-top:35px;
-    padding:13px 35px;
-    border:1px solid var(--gold);
-    border-radius:30px;
-    color:var(--gold);
-    text-decoration:none;
-    letter-spacing:2px;
-    font-size:12px;
-    transition:.4s;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  background:transparent;
+  border-radius:12px;
+  padding:12px 22px;
+  font-weight:700;
+  transition:.3s;
 }
-
-.btn:hover{
-    background:var(--gold);
-    color:black;
-    box-shadow:0 0 30px #e8c66e70;
+.btn.primary{background:linear-gradient(100deg,#247cbb,#7652d6);border:0;color:white}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #35e6ff22}
+.section{padding:55px 0}
+.section-head{text-align:center;margin-bottom:28px}
+.section-head h2{font-family:Orbitron,sans-serif;font-size:clamp(22px,4vw,34px)}
+.section-head p{color:var(--muted);font-size:13px;margin-top:9px}
+.search-wrap{max-width:650px;margin:0 auto 20px}
+.search{
+  width:100%;
+  padding:15px 18px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:white;
+  background:#121b36;
+  outline:none;
 }
-
-/* SECTIONS */
-
-section{
-    padding:100px 8%;
+.search:focus{border-color:var(--cyan)}
+.filters{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:18px 0 25px;
 }
-
-.section-title{
-    text-align:center;
-    font-family:'Orbitron';
-    color:var(--gold);
-    font-size:26px;
-    letter-spacing:4px;
-    margin-bottom:55px;
+.filter{
+  border:1px solid var(--line);
+  color:var(--muted);
+  background:#111a35;
+  border-radius:30px;
+  padding:8px 15px;
+  font-size:11px;
 }
-
+.filter.active,.filter:hover{
+  color:var(--cyan);
+  border-color:var(--cyan);
+  background:#142b48;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
 .card{
-    max-width:850px;
-    margin:auto;
-    padding:40px;
-    border:1px solid #e8c66e30;
-    background:linear-gradient(145deg,#ffffff0c,#ffffff03);
-    border-radius:20px;
-    backdrop-filter:blur(15px);
-    transition:.4s;
+  position:relative;
+  min-height:175px;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(25,38,73,.92),rgba(13,20,43,.95));
+  transform-style:preserve-3d;
+  transition:transform .15s ease,border-color .3s,box-shadow .3s;
+  overflow:hidden;
 }
-
+.card:before{
+  content:"";
+  position:absolute;
+  width:160px;height:160px;
+  right:-90px;top:-90px;
+  border-radius:50%;
+  background:var(--cyan);
+  filter:blur(65px);
+  opacity:.12;
+}
 .card:hover{
-    border-color:var(--gold);
-    transform:translateY(-7px);
-    box-shadow:0 15px 50px #d4af3710;
+  border-color:#35e6ff88;
+  box-shadow:0 15px 45px #0007,0 0 25px #35e6ff12;
 }
-
-.card h3{
-    color:var(--gold);
-    margin-bottom:20px;
+.card h3{font-size:16px;margin:12px 0 7px}
+.card p{font-size:12px;color:var(--muted);line-height:1.7}
+.card .symbol{font-size:27px;color:var(--cyan)}
+.action{
+  margin-top:17px;
+  border:0;
+  background:linear-gradient(100deg,#1679a9,#7052d6);
+  color:white;
+  padding:9px 15px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:700;
 }
-
-.card p{
-    color:#aaa;
-    line-height:2;
-    font-size:14px;
+.tool-panel{
+  display:none;
+  margin-top:30px;
+  padding:25px;
+  border:1px solid #35e6ff55;
+  border-radius:20px;
+  background:#101a35;
 }
-
-/* SKILLS */
-
-.skill{
-    margin:25px 0;
+.tool-panel.show{display:block;animation:appear .3s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tool-panel h3{font-family:Orbitron,sans-serif;margin-bottom:15px}
+.tool-content{display:grid;gap:12px}
+.tool-content input,.tool-content textarea,.tool-content select{
+  width:100%;
+  padding:12px;
+  color:white;
+  background:#080f25;
+  border:1px solid var(--line);
+  border-radius:10px;
+  outline:none;
 }
-
-.skill-info{
-    display:flex;
-    justify-content:space-between;
-    font-size:13px;
-    margin-bottom:10px;
+.tool-content textarea{min-height:110px;resize:vertical}
+.tool-content button{
+  border:0;
+  padding:11px 15px;
+  border-radius:9px;
+  color:white;
+  background:linear-gradient(100deg,#1679a9,#7052d6);
 }
-
-.skill-info span:first-child{
-    color:#ddd;
+.result{
+  padding:13px;
+  background:#080f25;
+  border:1px solid var(--line);
+  border-radius:10px;
+  color:var(--cyan);
+  overflow-wrap:anywhere;
+  min-height:40px;
 }
-
-.skill-info span:last-child{
-    color:var(--gold);
-}
-
-.bar{
-    height:5px;
-    background:#ffffff15;
-    border-radius:20px;
-    overflow:hidden;
-}
-
-.progress{
-    height:100%;
-    background:linear-gradient(90deg,#a77b28,#fff0a8);
-    border-radius:20px;
-    animation:load 2s ease;
-}
-
-/* FREE FIRE */
-
-.ff-card{
-    text-align:center;
-}
-
-.ff-card h2{
-    color:var(--gold);
-    font-family:'Orbitron';
-    margin-bottom:20px;
-}
-
-.uid{
-    margin:20px auto;
-    padding:15px;
-    max-width:300px;
-    border:1px solid #e8c66e60;
-    border-radius:12px;
-    color:#f3d58c;
-    font-family:'Orbitron';
-    font-size:14px;
-}
-
-/* SOCIAL */
-
-.social{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:20px;
-}
-
-.social a{
-    text-decoration:none;
-    color:var(--gold);
-    border:1px solid #e8c66e60;
-    padding:15px 30px;
-    border-radius:30px;
-    transition:.3s;
-    font-size:13px;
-}
-
-.social a:hover{
-    background:var(--gold);
-    color:black;
-    transform:translateY(-5px);
-}
-
-/* BMW */
-
-.car-card{
-    max-width:950px;
-    margin:auto;
-    overflow:hidden;
-    border-radius:20px;
-    border:1px solid #e8c66e50;
-    box-shadow:0 0 40px #e8c66e10;
-}
-
-.car-card img{
-    width:100%;
-    display:block;
-    transition:.6s;
-}
-
-.car-card:hover img{
-    transform:scale(1.04);
-}
-
-/* FOOTER */
-
+.close{float:right;background:#34234c!important}
 footer{
-    padding:35px 15px;
-    text-align:center;
-    border-top:1px solid #e8c66e30;
-    color:#777;
-    font-size:12px;
-    letter-spacing:2px;
+  border-top:1px solid var(--line);
+  text-align:center;
+  padding:30px 10px;
+  color:var(--muted);
+  font-size:12px;
 }
-
-footer span{
-    color:var(--gold);
+.hidden{display:none!important}
+@media(max-width:650px){
+  .nav{padding:13px 0;align-items:flex-start;flex-direction:column}
+  .nav-links{gap:13px}
+  .hero{min-height:440px;padding-top:65px}
+  .card{min-height:155px}
 }
-
-/* ANIMATIONS */
-
-@keyframes rotate{
-    to{transform:rotate(360deg);}
-}
-
-@keyframes shine{
-    to{background-position:300% center;}
-}
-
-@keyframes float{
-    0%,100%{transform:translateY(0);}
-    50%{transform:translateY(-15px);}
-}
-
-@keyframes load{
-    from{width:0;}
-}
-
-/* REVEAL */
-
-.reveal{
-    opacity:0;
-    transform:translateY(40px);
-    transition:1s;
-}
-
-.reveal.show{
-    opacity:1;
-    transform:translateY(0);
-}
-
-/* MOBILE */
-
-@media(max-width:600px){
-
-    nav{
-        justify-content:center;
-    }
-
-    nav .links{
-        display:none;
-    }
-
-    .hero h1{
-        letter-spacing:2px;
-    }
-
-    .circle{
-        width:170px;
-        height:170px;
-    }
-
-    .circle span{
-        font-size:48px;
-    }
-
-    section{
-        padding:75px 6%;
-    }
-
-    .card{
-        padding:25px;
-    }
-
-    .poetry{
-        font-size:16px;
-    }
-}
-
 </style>
 </head>
 
 <body>
-
 <canvas id="particles"></canvas>
 
-<nav>
-    <div class="logo">SA | 007</div>
-
-    <div class="links">
-        <a href="#home">HOME</a>
-        <a href="#about">ABOUT</a>
-        <a href="#skills">SKILLS</a>
-        <a href="#gaming">GAMING</a>
-        <a href="#contact">CONTACT</a>
-    </div>
-</nav>
-
-<!-- HERO -->
-
-<header class="hero" id="home">
-
-    <div class="circle">
-        <span>SA</span>
-    </div>
-
-    <h1>SHAHZAD AHMAD</h1>
-
-    <div class="subtitle">
-        PERSONAL WEBSITE | OFFICIAL 007
-    </div>
-
-    <div class="poetry">
-        لاکھ کمی ہو گی میرے اندر،<br>
-        مگر اس دل نے کبھی کسی کا بُرا نہیں سوچا۔
-    </div>
-
-    <div class="timebox" onclick="switchTime()">
-
-        <div id="clock">00:00:00</div>
-
-        <div id="timezone">
-            PAKISTAN STANDARD TIME
-        </div>
-
-        <div class="hint">
-            CLICK TO SWITCH TIMEZONE
-        </div>
-
-    </div>
-
-    <a href="#about" class="btn">
-        EXPLORE MY WORLD
-    </a>
-
+<header>
+  <div class="container nav">
+    <div class="logo">AURA 007</div>
+    <nav class="nav-links">
+      <a href="#home">HOME</a>
+      <a href="#hubs">HUBS</a>
+      <a href="#tools">TOOLS</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+  </div>
 </header>
 
-<!-- ABOUT -->
-
-<section id="about" class="reveal">
-
-    <h2 class="section-title">ABOUT ME</h2>
-
-    <div class="card">
-
-        <h3>SHAHZAD AHMAD</h3>
-
-        <p>
-            Welcome to my personal world.
-
-            I am a creative and technology-loving person
-            interested in Artificial Intelligence,
-            Web Development and Digital Creativity.
-
-            I believe in respect, honesty, simplicity
-            and continuous improvement.
-
-            My vision is to learn something new,
-            improve my skills and build something unique.
-        </p>
-
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">WELCOME TO THE DIGITAL FUTURE</div>
+    <h1>AURA 007</h1>
+    <p>YOUR WORLD. YOUR TOOLS. YOUR FUTURE.<br>
+    A modern digital platform for learning, creativity, technology and productivity.</p>
+    <div class="hero-buttons">
+      <a href="#hubs" class="btn primary">EXPLORE PLATFORM</a>
+      <a href="#tools" class="btn">OPEN FREE TOOLS</a>
     </div>
-
+  </div>
 </section>
 
-<!-- SKILLS -->
-
-<section id="skills" class="reveal">
-
-    <h2 class="section-title">MY SKILLS</h2>
-
-    <div class="card">
-
-        <div class="skill">
-
-            <div class="skill-info">
-                <span>AI EXPLORATION</span>
-                <span>85%</span>
-            </div>
-
-            <div class="bar">
-                <div class="progress" style="width:85%"></div>
-            </div>
-
-        </div>
-
-        <div class="skill">
-
-            <div class="skill-info">
-                <span>WEB DEVELOPMENT</span>
-                <span>75%</span>
-            </div>
-
-            <div class="bar">
-                <div class="progress" style="width:75%"></div>
-            </div>
-
-        </div>
-
-        <div class="skill">
-
-            <div class="skill-info">
-                <span>DIGITAL CREATIVITY</span>
-                <span>80%</span>
-            </div>
-
-            <div class="bar">
-                <div class="progress" style="width:80%"></div>
-            </div>
-
-        </div>
-
-        <div class="skill">
-
-            <div class="skill-info">
-                <span>TECHNOLOGY</span>
-                <span>90%</span>
-            </div>
-
-            <div class="bar">
-                <div class="progress" style="width:90%"></div>
-            </div>
-
-        </div>
-
+<section class="section" id="hubs">
+  <div class="container">
+    <div class="section-head">
+      <h2>EXPLORE DIGITAL HUBS</h2>
+      <p>Discover useful areas of the AURA 007 platform.</p>
     </div>
 
-</section>
-
-<!-- GAMING -->
-
-<section id="gaming" class="reveal">
-
-    <h2 class="section-title">GAMING PROFILE</h2>
-
-    <div class="card ff-card">
-
-        <h2>MR AHMAD</h2>
-
-        <p>
-            FREE FIRE GAMING PROFILE
-        </p>
-
-        <div class="uid">
-            UID: 13969506580
-        </div>
-
-        <p>
-            Gaming is not just a game.
-            It's a passion.
-        </p>
-
+    <div class="search-wrap">
+      <input class="search" id="search" placeholder="Search hubs and tools...">
     </div>
 
-</section>
-
-<!-- SOCIAL -->
-
-<section id="contact" class="reveal">
-
-    <h2 class="section-title">CONNECT WITH ME</h2>
-
-    <div class="social">
-
-        <a href="https://www.tiktok.com/@rana.editor33"
-        target="_blank">
-            TIKTOK
-        </a>
-
-        <a href="https://www.youtube.com/@BabyBubuToons"
-        target="_blank">
-            YOUTUBE
-        </a>
-
-        <a href="#">
-            COMING SOON
-        </a>
-
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all">All Hubs</button>
+      <button class="filter" data-filter="ai">AI Center</button>
+      <button class="filter" data-filter="software">Software</button>
+      <button class="filter" data-filter="gaming">Gaming</button>
+      <button class="filter" data-filter="education">Education</button>
+      <button class="filter" data-filter="creative">Creative</button>
+      <button class="filter" data-filter="developer">Developer</button>
     </div>
 
-</section>
-
-<!-- CAR -->
-
-<section class="reveal">
-
-    <h2 class="section-title">AUTOMOTIVE WORLD</h2>
-
-    <div class="car-card">
-
-        <img
-        src="https://images.unsplash.com/photo-1555215695-3004980ad54e"
-        alt="BMW Car">
-
+    <div class="grid" id="hubGrid">
+      <article class="card" data-category="ai"><div class="symbol">✧</div><h3>AI CENTER</h3><p>Explore artificial intelligence, smart assistants and AI learning resources.</p></article>
+      <article class="card" data-category="software"><div class="symbol">▣</div><h3>SOFTWARE HUB</h3><p>Discover software guides, useful applications and productivity resources.</p></article>
+      <article class="card" data-category="gaming"><div class="symbol">◇</div><h3>GAMING ZONE</h3><p>Gaming guides, tips, news and gaming community resources.</p></article>
+      <article class="card" data-category="education"><div class="symbol">⌘</div><h3>EDUCATION HUB</h3><p>Learning resources, study support and useful educational tools.</p></article>
+      <article class="card" data-category="creative"><div class="symbol">✦</div><h3>CREATIVE STUDIO</h3><p>Explore design, colors, writing and digital creativity.</p></article>
+      <article class="card" data-category="developer"><div class="symbol">&lt;/&gt;</div><h3>DEVELOPER ZONE</h3><p>Code utilities, web development and programming resources.</p></article>
+      <article class="card" data-category="education"><div class="symbol">◎</div><h3>SKILLS ACADEMY</h3><p>Build digital skills and explore practical learning topics.</p></article>
+      <article class="card" data-category="software"><div class="symbol">⌁</div><h3>SMART UTILITIES</h3><p>Everyday browser tools for calculations, text and productivity.</p></article>
+      <article class="card" data-category="creative"><div class="symbol">◈</div><h3>KNOWLEDGE HUB</h3><p>Explore technology concepts, useful information and learning guides.</p></article>
+      <article class="card" data-category="creative"><div class="symbol">✧</div><h3>COMMUNITY HUB</h3><p>A place for ideas, collaboration and future community features.</p></article>
     </div>
-
+  </div>
 </section>
+
+<section class="section" id="tools">
+<div class="container">
+  <div class="section-head">
+    <h2>32 SMART FREE TOOLS</h2>
+    <p>Useful tools that run directly in your browser.</p>
+  </div>
+
+  <div class="filters" id="toolFilters">
+    <button class="filter active" data-tool-filter="all">All Tools</button>
+    <button class="filter" data-tool-filter="math">Math & Numbers</button>
+    <button class="filter" data-tool-filter="text">Text & Writing</button>
+    <button class="filter" data-tool-filter="developer">Developer</button>
+    <button class="filter" data-tool-filter="creative">Creative</button>
+    <button class="filter" data-tool-filter="privacy">Privacy & Security</button>
+  </div>
+
+  <div class="grid" id="toolCards"></div>
+
+  <div class="tool-panel" id="toolPanel">
+    <button class="action close" id="closeTool">CLOSE</button>
+    <h3 id="toolTitle">TOOL</h3>
+    <div class="tool-content" id="toolContent"></div>
+  </div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="container">
+  <div class="section-head">
+    <h2>ABOUT AURA 007</h2>
+    <p>A growing digital platform built for useful tools and learning.</p>
+  </div>
+  <div class="card" style="max-width:750px;margin:auto;text-align:center">
+    <div class="symbol">AURA</div>
+    <h3>FOUNDER & OWNER</h3>
+    <p>SHAHZAD AHMAD</p>
+    <p style="margin-top:12px">Our goal is to make technology, learning and digital productivity easier to explore.</p>
+  </div>
+</div>
+</section>
+</main>
 
 <footer>
-
-    DESIGNED WITH PASSION
-
-    <br><br>
-
-    <span>SHAHZAD AHMAD | 007</span>
-
-    <br><br>
-
-    © 2026 ALL RIGHTS RESERVED
-
+  © 2026 AURA 007 — SHAHZAD AHMAD. All Rights Reserved.
 </footer>
 
 <script>
+const $=(s)=>document.querySelector(s);
+const $$=(s)=>[...document.querySelectorAll(s)];
 
-/* CLOCK */
+const tools=[
+["Calculator","math","Calculate mathematical expressions.","calculator"],
+["Unit Converter","math","Convert common measurement units.","converter"],
+["Stopwatch","math","Start, stop and reset a stopwatch.","stopwatch"],
+["Text Studio","text","Edit and transform text.","text"],
+["Color Picker","creative","Choose a color and copy its HEX value.","color"],
+["Password Strength","privacy","Check password strength locally.","password"],
+["QR Generator","creative","Create a QR code for a text or link.","qr"],
+["Speech to Text","creative","Use browser speech recognition if supported.","speech"],
+["Text to Speech","creative","Read text aloud using your browser.","speak"],
+["Code Playground","developer","Test HTML, CSS and JavaScript.","playground"],
+["Age Calculator","math","Calculate age from your date of birth.","age"],
+["JSON Formatter","developer","Format and validate JSON.","json"],
+["Percentage Calculator","math","Calculate a percentage of a number.","percentage"],
+["Discount Calculator","math","Calculate discounted prices.","discount"],
+["Bill Splitter","math","Split a bill between people.","split"],
+["Date Difference","math","Find the days between two dates.","datediff"],
+["Random Number","math","Generate a random number in a range.","random"],
+["List Sorter","text","Sort a list alphabetically.","sort"],
+["Duplicate Remover","text","Remove repeated lines from text.","dedupe"],
+["Character Counter","text","Count characters, words and lines.","charcount"],
+["URL Encoder","developer","Encode or decode URL text.","url"],
+["Base64 Converter","developer","Encode and decode Base64 text.","base64"],
+["HTML Entity Tool","developer","Escape or unescape HTML characters.","entities"],
+["Slug Generator","text","Create a URL-friendly slug.","slug"],
+["Lorem Ipsum","text","Generate placeholder text.","lorem"],
+["Gradient Studio","creative","Create a CSS color gradient.","gradient"],
+["Contrast Checker","creative","Check contrast between two colors.","contrast"],
+["Color Palette","creative","Generate a simple color palette.","palette"],
+["Binary Converter","developer","Convert text and binary.","binary"],
+["Roman Numerals","math","Convert numbers to Roman numerals.","roman"],
+["Prime Checker","math","Check whether a number is prime.","prime"],
+["Secure Password Maker","privacy","Generate a random password locally.","passgen"]
+];
 
-let isUK = false;
-
-function updateClock(){
-
-    const zone = isUK
-        ? "Europe/London"
-        : "Asia/Karachi";
-
-    const time = new Intl.DateTimeFormat(
-        "en-GB",
-        {
-            timeZone:zone,
-            hour:"2-digit",
-            minute:"2-digit",
-            second:"2-digit",
-            hour12:true
-        }
-    ).format(new Date());
-
-    document.getElementById("clock").textContent=time;
-
-    document.getElementById("timezone").textContent=
-        isUK
-        ? "UNITED KINGDOM TIME"
-        : "PAKISTAN STANDARD TIME";
-}
-
-function switchTime(){
-    isUK=!isUK;
-    updateClock();
-}
-
-setInterval(updateClock,1000);
-updateClock();
-
-
-/* SCROLL REVEAL */
-
-const observer=new IntersectionObserver(entries=>{
-
-    entries.forEach(entry=>{
-
-        if(entry.isIntersecting){
-            entry.target.classList.add("show");
-        }
-
-    });
-
-},{threshold:0.15});
-
-document.querySelectorAll(".reveal").forEach(el=>{
-    observer.observe(el);
+const grid=$("#toolCards");
+tools.forEach(([name,cat,desc,id])=>{
+  const card=document.createElement("article");
+  card.className="card";
+  card.dataset.toolCategory=cat;
+  card.dataset.search=(name+" "+desc).toLowerCase();
+  card.innerHTML=`<div class="symbol">✧</div><h3>${name}</h3><p>${desc}</p><button class="action launch" data-tool="${id}">OPEN TOOL</button>`;
+  grid.appendChild(card);
 });
 
+const panel=$("#toolPanel"),content=$("#toolContent");
+function field(placeholder,type="text"){
+  return `<input type="${type}" placeholder="${placeholder}" id="input1">`;
+}
+function button(label="RUN"){
+  return `<button id="runTool">${label}</button>`;
+}
+function result(){
+  return `<div class="result" id="result">Your result will appear here.</div>`;
+}
+function setup(title,html,fn){
+  $("#toolTitle").textContent=title.toUpperCase();
+  content.innerHTML=html;
+  panel.classList.add("show");
+  panel.scrollIntoView({behavior:"smooth",block:"center"});
+  const run=$("#runTool");
+  if(run)run.onclick=fn;
+}
+function output(value){
+  $("#result").textContent=value;
+}
 
-/* GOLD PARTICLES */
+function openTool(id){
+  switch(id){
+  case "calculator":
+    setup("Calculator",field("Example: (12+8)*3")+button()+result(),()=>{
+      const v=$("#input1").value;
+      if(!/^[0-9+\-*/().%\s]+$/.test(v)){output("Only basic mathematical expressions are allowed.");return;}
+      try{const answer=Function('"use strict";return ('+v+')')();output(Number.isFinite(answer)?answer:"Invalid expression");}
+      catch{output("Invalid expression");}
+    });break;
 
-const canvas=document.getElementById("particles");
-const ctx=canvas.getContext("2d");
+  case "converter":
+    setup("Unit Converter",`<input id="input1" type="number" placeholder="Enter value"><select id="unit"><option value="km">Kilometres to miles</option><option value="mi">Miles to kilometres</option><option value="kg">Kilograms to pounds</option><option value="lb">Pounds to kilograms</option><option value="c">Celsius to Fahrenheit</option><option value="f">Fahrenheit to Celsius</option></select>${button()}${result()}`,()=>{
+      let n=Number($("#input1").value),u=$("#unit").value;
+      let factors={km:n*.621371,mi:n/0.621371,kg:n*2.20462,lb:n/2.20462,c:n*9/5+32,f:(n-32)*5/9};
+      output(Number.isFinite(factors[u])?factors[u].toFixed(4):"Enter a valid value");
+    });break;
 
+  case "stopwatch":
+    setup("Stopwatch",`<div class="result" id="clock">00:00:00</div><button id="start">START</button><button id="stop">STOP</button><button id="reset">RESET</button>`,()=>{
+      let seconds=0,timer=null;
+      const draw=()=>$("#clock").textContent=new Date(seconds*1000).toISOString().slice(11,19);
+      $("#start").onclick=()=>{if(!timer)timer=setInterval(()=>{seconds++;draw()},1000)};
+      $("#stop").onclick=()=>{clearInterval(timer);timer=null};
+      $("#reset").onclick=()=>{clearInterval(timer);timer=null;seconds=0;draw()};
+    });break;
+
+  case "text":
+    setup("Text Studio",`<textarea id="input1" placeholder="Write or paste your text"></textarea><button id="upper">UPPERCASE</button><button id="lower">lowercase</button><button id="copy">COPY</button>${result()}`,()=>{
+      output("Use the buttons above to transform your text.");
+      $("#upper").onclick=()=>$("#input1").value=$("#input1").value.toUpperCase();
+      $("#lower").onclick=()=>$("#input1").value=$("#input1").value.toLowerCase();
+      $("#copy").onclick=()=>navigator.clipboard?.writeText($("#input1").value);
+    });break;
+
+  case "color":
+    setup("Color Picker",`<input type="color" id="input1" value="#35e6ff">${button("SHOW COLOR")}<div class="result" id="result">#35e6ff</div>`,()=>output($("#input1").value));break;
+
+  case "password":
+    setup("Password Strength",field("Enter password")+button("CHECK")+result(),()=>{
+      let p=$("#input1").value,s=0;
+      if(p.length>=8)s++;if(p.length>=12)s++;
+      if(/[A-Z]/.test(p))s++;if(/[a-z]/.test(p))s++;
+      if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;
+      output(!p?"Enter a password":["Very weak","Weak","Fair","Good","Strong","Very strong"][Math.max(0,s-1)]);
+    });break;
+
+  case "qr":
+    setup("QR Generator",field("Enter text or URL")+button("GENERATE QR")+'<div id="qrResult" class="result"></div>',()=>{
+      let value=$("#input1").value;
+      if(!value){$("#qrResult").textContent="Enter text first.";return;}
+      if(!window.QRCode){
+        let script=document.createElement("script");
+        script.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+        script.onload=()=>makeQR(value);
+        script.onerror=()=>$("#qrResult").textContent="QR library could not load. Check your internet.";
+        document.head.appendChild(script);
+      }else makeQR(value);
+    });break;
+
+  case "speech":
+    setup("Speech to Text",`<button id="listen">START LISTENING</button><textarea id="speechResult" placeholder="Recognized speech appears here"></textarea><div class="result" id="result">Browser speech support may vary.</div>`,()=>{
+      let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR){output("Speech recognition is not supported by this browser.");return;}
+      let rec=new SR();rec.lang="en-US";rec.onresult=e=>$("#speechResult").value=e.results[0][0].transcript;rec.onerror=()=>output("Speech recognition error.");rec.start();
+    });break;
+
+  case "speak":
+    setup("Text to Speech",`<textarea id="input1" placeholder="Write something to hear"></textarea>${button("SPEAK")}<button id="cancelSpeech">STOP SPEAKING</button>${result()}`,()=>{
+      if(!("speechSynthesis" in window)){output("Speech synthesis is not supported.");return;}
+      speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance($("#input1").value));
+      output("Speaking...");
+      $("#cancelSpeech").onclick=()=>speechSynthesis.cancel();
+    });break;
+
+  case "playground":
+    setup("Code Playground",`<textarea id="code" placeholder="Write HTML, CSS and JavaScript"></textarea>${button("RUN CODE")}<iframe id="preview" sandbox="allow-scripts" style="width:100%;height:250px;background:white;border:0;border-radius:10px"></iframe>`,()=>{
+      $("#preview").srcdoc=$("#code").value;
+    });break;
+
+  case "age":
+    setup("Age Calculator",field("Date of birth","date")+button("CALCULATE")+result(),()=>{
+      let d=new Date($("#input1").value),now=new Date();
+      if(isNaN(d)||d>now){output("Choose a valid past date.");return;}
+      let age=now.getFullYear()-d.getFullYear();
+      if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))age--;
+      output("Your age is "+age+" years.");
+    });break;
+
+  case "json":
+    setup("JSON Formatter",`<textarea id="input1" placeholder='{"name":"AURA"}'></textarea>${button("FORMAT JSON")}${result()}`,()=>{
+      try{output(JSON.stringify(JSON.parse($("#input1").value),null,2))}
+      catch(e){output("Invalid JSON: "+e.message)}
+    });break;
+
+  case "percentage":
+    setup("Percentage Calculator",`<input id="input1" type="number" placeholder="Percentage"><input id="input2" type="number" placeholder="Number">${button()}${result()}`,()=>output((Number($("#input1").value)/100*Number($("#input2").value)).toFixed(4)));break;
+
+  case "discount":
+    setup("Discount Calculator",`<input id="input1" type="number" placeholder="Original price"><input id="input2" type="number" placeholder="Discount percentage">${button()}${result()}`,()=>{
+      let p=Number($("#input1").value),d=Number($("#input2").value);
+      output(d<0||d>100?"Discount must be between 0 and 100.":"Final price: "+(p-p*d/100).toFixed(2));
+    });break;
+
+  case "split":
+    setup("Bill Splitter",`<input id="input1" type="number" placeholder="Total bill"><input id="input2" type="number" placeholder="Number of people">${button()}${result()}`,()=>{
+      let n=Number($("#input2").value);
+      output(n>0?"Each person pays: "+(Number($("#input1").value)/n).toFixed(2):"Enter a valid number of people.");
+    });break;
+
+  case "datediff":
+    setup("Date Difference",`<input id="input1" type="date"><input id="input2" type="date">${button()}${result()}`,()=>{
+      let a=new Date($("#input1").value),b=new Date($("#input2").value);
+      output(isNaN(a)||isNaN(b)?"Choose both dates.":Math.abs(Math.round((b-a)/86400000))+" days");
+    });break;
+
+  case "random":
+    setup("Random Number",`<input id="input1" type="number" placeholder="Minimum"><input id="input2" type="number" placeholder="Maximum">${button()}${result()}`,()=>{
+      let a=Number($("#input1").value),b=Number($("#input2").value);
+      output(a<=b?Math.floor(Math.random()*(b-a+1))+a:"Minimum must be less than maximum.");
+    });break;
+
+  case "sort":
+    setup("List Sorter",`<textarea id="input1" placeholder="One item per line"></textarea>${button("SORT A TO Z")}${result()}`,()=>output($("#input1").value.split("\n").sort((a,b)=>a.localeCompare(b)).join("\n")));break;
+
+  case "dedupe":
+    setup("Duplicate Remover",`<textarea id="input1" placeholder="One item per line"></textarea>${button("REMOVE DUPLICATES")}${result()}`,()=>output([...new Set($("#input1").value.split("\n"))].join("\n")));break;
+
+  case "charcount":
+    setup("Character Counter",`<textarea id="input1" placeholder="Type your text"></textarea><div class="result" id="result">Characters: 0 | Words: 0 | Lines: 0</div>`,()=>{
+      let v=$("#input1").value;
+      output(`Characters: ${v.length} | Words: ${v.trim()?v.trim().split(/\s+/).length:0} | Lines: ${v?v.split("\n").length:0}`);
+    });
+    $("#input1").oninput=()=>{
+      let v=$("#input1").value;
+      output(`Characters: ${v.length} | Words: ${v.trim()?v.trim().split(/\s+/).length:0} | Lines: ${v?v.split("\n").length:0}`);
+    };break;
+
+  case "url":
+    setup("URL Encoder / Decoder",`<textarea id="input1" placeholder="Enter text or encoded URL"></textarea><button id="encode">ENCODE</button><button id="decode">DECODE</button>${result()}`,()=>{
+      output("Choose encode or decode.");
+      $("#encode").onclick=()=>output(encodeURIComponent($("#input1").value));
+      $("#decode").onclick=()=>{try{output(decodeURIComponent($("#input1").value))}catch{output("Invalid encoded text.")}};
+    });break;
+
+  case "base64":
+    setup("Base64 Converter",`<textarea id="input1" placeholder="Enter text"></textarea><button id="encode">ENCODE</button><button id="decode">DECODE</button>${result()}`,()=>{
+      $("#encode").onclick=()=>output(btoa(unescape(encodeURIComponent($("#input1").value))));
+      $("#decode").onclick=()=>{try{output(decodeURIComponent(escape(atob($("#input1").value))))}catch{output("Invalid Base64 text.")}};
+    });break;
+
+  case "entities":
+    setup("HTML Entity Tool",`<textarea id="input1" placeholder="Enter text or HTML entities"></textarea><button id="encode">ESCAPE HTML</button><button id="decode">UNESCAPE HTML</button>${result()}`,()=>{
+      $("#encode").onclick=()=>output($("#input1").value.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])));
+      $("#decode").onclick=()=>{let t=document.createElement("textarea");t.innerHTML=$("#input1").value;output(t.value)};
+    });break;
+
+  case "slug":
+    setup("Slug Generator",field("Enter a title")+button("GENERATE SLUG")+result(),()=>output($("#input1").value.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")));break;
+
+  case "lorem":
+    setup("Lorem Ipsum",`<input id="input1" type="number" placeholder="Number of paragraphs" value="2">${button("GENERATE")}${result()}`,()=>{
+      let n=Math.min(10,Math.max(1,Number($("#input1").value)||1));
+      let p="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo sed arcu feugiat tincidunt.";
+      output(Array(n).fill(p).join("\n\n"));
+    });break;
+
+  case "gradient":
+    setup("Gradient Studio",`<input id="input1" type="color" value="#35e6ff"><input id="input2" type="color" value="#9b75ff"><div id="gradientBox" style="height:100px;border-radius:12px;background:linear-gradient(90deg,#35e6ff,#9b75ff)"></div>${button("CREATE CSS")}${result()}`,()=>{
+      let css=`background: linear-gradient(90deg, ${$("#input1").value}, ${$("#input2").value});`;
+      $("#gradientBox").style.background=`linear-gradient(90deg,${$("#input1").value},${$("#input2").value})`;
+      output(css);
+    });break;
+
+  case "contrast":
+    setup("Contrast Checker",`<label>Text color</label><input id="input1" type="color" value="#ffffff"><label>Background color</label><input id="input2" type="color" value="#080d20">${button("CHECK CONTRAST")}${result()}`,()=>{
+      const lum=h=>{
+        let c=h.match(/[A-Fa-f0-9]{2}/g).map(x=>parseInt(x,16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);
+        return .2126*c[0]+.7152*c[1]+.0722*c[2];
+      };
+      let a=lum($("#input1").value),b=lum($("#input2").value);
+      let ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+      output(`Contrast ratio: ${ratio.toFixed(2)}:1 — ${ratio>=4.5?"Passes normal text guideline":"May be difficult to read"}`);
+    });break;
+
+  case "palette":
+    setup("Color Palette",button("GENERATE PALETTE")+'<div id="palette" class="grid"></div>',()=>{
+      $("#palette").innerHTML="";
+      for(let i=0;i<5;i++){
+        let c="#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0");
+        let box=document.createElement("div");box.className="result";box.style.background=c;box.style.color="#fff";box.textContent=c;
+        box.onclick=()=>navigator.clipboard?.writeText(c);
+        $("#palette").appendChild(box);
+      }
+    });break;
+
+  case "binary":
+    setup("Binary Converter",`<textarea id="input1" placeholder="Enter text or binary"></textarea><button id="encode">TEXT TO BINARY</button><button id="decode">BINARY TO TEXT</button>${result()}`,()=>{
+      $("#encode").onclick=()=>output([...$("#input1").value].map(c=>c.charCodeAt(0).toString(2).padStart(8,"0")).join(" "));
+      $("#decode").onclick=()=>{try{output($("#input1").value.trim().split(/\s+/).map(b=>String.fromCharCode(parseInt(b,2))).join(""))}catch{output("Invalid binary text.")}};
+    });break;
+
+  case "roman":
+    setup("Roman Numerals",field("Enter number from 1 to 3999","number")+button("CONVERT")+result(),()=>{
+      let n=Number($("#input1").value);
+      if(!Number.isInteger(n)||n<1||n>3999){output("Enter a whole number from 1 to 3999.");return;}
+      let nums=[1000,900,500,400,100,90,50,40,10,9,5,4,1],syms=["M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"],r="";
+      nums.forEach((v,i)=>{while(n>=v){r+=syms[i];n-=v}});
+      output(r);
+    });break;
+
+  case "prime":
+    setup("Prime Checker",field("Enter a whole number","number")+button("CHECK")+result(),()=>{
+      let n=Number($("#input1").value),prime=Number.isInteger(n)&&n>1;
+      for(let i=2;i<=Math.sqrt(n)&&prime;i++)if(n%i===0)prime=false;
+      output(prime?"This is a prime number.":"This is not a prime number.");
+    });break;
+
+  case "passgen":
+    setup("Secure Password Maker",`<input id="input1" type="number" min="8" max="64" value="16" placeholder="Password length">${button("GENERATE PASSWORD")}${result()}`,()=>{
+      let n=Math.min(64,Math.max(8,Number($("#input1").value)||16));
+      let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+      let arr=new Uint32Array(n);crypto.getRandomValues(arr);
+      output([...arr].map(x=>chars[x%chars.length]).join(""));
+    });break;
+  }
+}
+function makeQR(value){
+  let target=$("#qrResult");target.innerHTML="";
+  if(!window.QRCode){target.textContent="QR library unavailable.";return;}
+  new QRCode(target,{text:value,width:190,height:190});
+}
+
+$$(".launch").forEach(b=>b.addEventListener("click",()=>openTool(b.dataset.tool)));
+$("#closeTool").onclick=()=>panel.classList.remove("show");
+
+let hubFilter="all",toolFilter="all";
+function filterHubs(){
+  let q=$("#search").value.toLowerCase();
+  $$("#hubGrid .card").forEach(c=>{
+    c.hidden=!( (hubFilter==="all"||c.dataset.category===hubFilter) && c.innerText.toLowerCase().includes(q));
+  });
+}
+function filterTools(){
+  let q=$("#search").value.toLowerCase();
+  $$("#toolCards .card").forEach(c=>{
+    c.hidden=!((toolFilter==="all"||c.dataset.toolCategory===toolFilter) && c.innerText.toLowerCase().includes(q));
+  });
+}
+$("#search").addEventListener("input",()=>{filterHubs();filterTools()});
+$("#filters").addEventListener("click",e=>{
+  let b=e.target.closest("[data-filter]");if(!b)return;
+  $$("#filters .filter").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");hubFilter=b.dataset.filter;filterHubs();
+});
+$("#toolFilters").addEventListener("click",e=>{
+  let b=e.target.closest("[data-tool-filter]");if(!b)return;
+  $$("#toolFilters .filter").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");toolFilter=b.dataset.toolFilter;filterTools();
+});
+
+// 3D card tilt works with mouse, stylus and touch pointers.
+function enableTilt(){
+  $$(".card").forEach(card=>{
+    if(card.dataset.tiltReady)return;
+    card.dataset.tiltReady="yes";
+    card.addEventListener("pointermove",e=>{
+      if(e.pointerType==="touch"&&!e.buttons)return;
+      let r=card.getBoundingClientRect();
+      let x=(e.clientX-r.left)/r.width-.5;
+      let y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform=`perspective(850px) rotateX(${-y*8}deg) rotateY(${x*9}deg) translateY(-3px)`;
+    });
+    ["pointerleave","pointerup","pointercancel"].forEach(ev=>
+      card.addEventListener(ev,()=>card.style.transform="")
+    );
+  });
+}
+enableTilt();
+
+// Animated background particles.
+const canvas=$("#particles"),ctx=canvas.getContext("2d");
 let particles=[];
-
 function resize(){
-
-    canvas.width=window.innerWidth;
-    canvas.height=window.innerHeight;
-
+  canvas.width=innerWidth*devicePixelRatio;
+  canvas.height=innerHeight*devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  particles=Array.from({length:55},()=>({
+    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:Math.random()*1.8+.5,dx:(Math.random()-.5)*.35,dy:(Math.random()-.5)*.35
+  }));
 }
-
-window.addEventListener("resize",resize);
-resize();
-
-for(let i=0;i<65;i++){
-
-    particles.push({
-
-        x:Math.random()*canvas.width,
-        y:Math.random()*canvas.height,
-
-        size:Math.random()*2+0.5,
-
-        speed:Math.random()*0.5+0.15,
-
-        opacity:Math.random()*0.7+0.2
-
-    });
-
-}
-
 function animate(){
-
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-
-    particles.forEach(p=>{
-
-        ctx.beginPath();
-
-        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-
-        ctx.fillStyle=
-            `rgba(232,198,110,${p.opacity})`;
-
-        ctx.fill();
-
-        p.y-=p.speed;
-
-        if(p.y<0){
-
-            p.y=canvas.height;
-            p.x=Math.random()*canvas.width;
-
-        }
-
-    });
-
-    requestAnimationFrame(animate);
-
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  particles.forEach(p=>{
+    p.x+=p.dx;p.y+=p.dy;
+    if(p.x<0||p.x>innerWidth)p.dx*=-1;
+    if(p.y<0||p.y>innerHeight)p.dy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(75,220,255,.55)";ctx.fill();
+  });
+  requestAnimationFrame(animate);
 }
-
-animate();
-
+addEventListener("resize",resize);resize();animate();
 </script>
-
 </body>
 </html>
