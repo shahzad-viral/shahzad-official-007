@@ -4,322 +4,656 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b10">
-<title>AURA 007 Cyber Security Suite</title>
+<meta name="theme-color" content="#080808">
+<title>AURA 007 | VIP Cyber Security</title>
 
 <style>
-*{box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{
+--gold:#e8c66e;
+--gold2:#a77b28;
+--black:#080808;
+--panel:#121212;
+--line:#4a3a1c;
+--white:#fff5d6;
+--green:#36e6a2;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
 body{
- margin:0;background:#090b10;color:#f5f5f5;
- font-family:Arial,sans-serif;
+background:var(--black);
+color:var(--white);
+font-family:Poppins,Arial,sans-serif;
+min-height:100vh;
+overflow-x:hidden;
 }
+
+#particles{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:0;
+}
+
+header,.container,footer{
+position:relative;
+z-index:1;
+}
+
 header{
- padding:25px 18px;text-align:center;
- background:linear-gradient(135deg,#171a22,#08090c);
- border-bottom:1px solid #b99748;
+text-align:center;
+padding:34px 15px 25px;
+background:linear-gradient(180deg,#20190b,#090909);
+border-bottom:1px solid var(--gold2);
+position:relative;
+overflow:hidden;
 }
+
+header:before{
+content:"";
+position:absolute;
+width:250px;
+height:250px;
+border:1px solid #e8c66e30;
+border-radius:50%;
+left:50%;
+top:-180px;
+transform:translateX(-50%);
+box-shadow:0 0 50px #e8c66e30;
+}
+
 .logo{
- font-size:30px;font-weight:900;
- letter-spacing:3px;color:#e8c66e;
+font-family:Orbitron,sans-serif;
+font-size:clamp(27px,8vw,48px);
+font-weight:900;
+letter-spacing:4px;
+background:linear-gradient(90deg,#fff4c2,#c18c2d,#fff5d6,#a77b28);
+background-size:300%;
+-webkit-background-clip:text;
+color:transparent;
+animation:goldFlow 5s linear infinite;
 }
-header p{color:#aaa;font-size:12px}
-main{max-width:850px;margin:auto;padding:16px}
-.card{
- background:#151922;border:1px solid #303542;
- border-radius:14px;padding:18px;margin:14px 0;
+
+@keyframes goldFlow{
+0%{background-position:0%}
+100%{background-position:300%}
 }
-h2{font-size:17px;color:#e8c66e;margin-top:0}
-input,button{
- width:100%;padding:13px;margin-top:10px;
- border-radius:8px;border:1px solid #414858;
- font-size:15px;
+
+.tagline{
+font-size:10px;
+letter-spacing:4px;
+color:#bba46d;
+margin-top:10px;
 }
-input{background:#090d15;color:white}
-button{
- background:#d9b75f;color:#101010;
- font-weight:bold;border:0;cursor:pointer;
+
+.orbit{
+width:75px;
+height:75px;
+border:1px solid #e8c66e80;
+border-radius:50%;
+margin:18px auto 0;
+position:relative;
+animation:rotate 8s linear infinite;
 }
-button:active{transform:scale(.98)}
-.result{
- margin-top:12px;padding:12px;
- background:#0b1018;border-radius:8px;
- color:#e8c66e;overflow-wrap:anywhere;
+
+.orbit:before{
+content:"";
+position:absolute;
+width:9px;
+height:9px;
+background:var(--gold);
+border-radius:50%;
+top:7px;
+left:7px;
+box-shadow:0 0 15px var(--gold);
 }
+
+.orbit:after{
+content:"007";
+position:absolute;
+inset:0;
+display:grid;
+place-items:center;
+font-family:Orbitron;
+font-size:19px;
+color:var(--gold);
+}
+
+@keyframes rotate{
+to{transform:rotate(360deg)}
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:17px;
+}
+
+.welcome{
+padding:22px;
+border:1px solid var(--line);
+border-radius:17px;
+background:linear-gradient(135deg,#241d0e,#111);
+box-shadow:0 0 25px #d4a74712;
+animation:fadeUp .8s ease both;
+}
+
+.welcome h2{
+font-family:Orbitron;
+color:var(--gold);
+font-size:18px;
+margin-bottom:10px;
+}
+
+.welcome p{
+color:#aaa;
+font-size:12px;
+line-height:1.8;
+}
+
+.status{
+display:inline-block;
+margin-top:15px;
+padding:7px 13px;
+border:1px solid #36e6a255;
+border-radius:30px;
+font-size:10px;
+color:var(--green);
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+50%{box-shadow:0 0 15px #36e6a255}
+}
+
+.heading{
+font-family:Orbitron;
+font-size:15px;
+color:var(--gold);
+margin:28px 0 15px;
+letter-spacing:1px;
+}
+
 .grid{
- display:grid;grid-template-columns:1fr 1fr;
- gap:10px;
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:13px;
 }
-.small{
- background:#202633;color:#eee;
- border:1px solid #444;
+
+.tool{
+position:relative;
+overflow:hidden;
+min-height:125px;
+padding:18px 13px;
+border:1px solid #4a3a1c;
+border-radius:15px;
+background:linear-gradient(145deg,#191919,#0e0e0e);
+color:white;
+text-align:left;
+cursor:pointer;
+transition:.35s;
+transform-style:preserve-3d;
+animation:fadeUp .8s ease both;
 }
-footer{text-align:center;color:#777;padding:25px}
-.hidden{display:none}
+
+.tool:before{
+content:"";
+position:absolute;
+top:-100%;
+left:-100%;
+width:60%;
+height:300%;
+background:linear-gradient(90deg,transparent,#e8c66e15,transparent);
+transform:rotate(35deg);
+transition:.6s;
+}
+
+.tool:hover:before{
+left:150%;
+}
+
+.tool:hover{
+border-color:var(--gold);
+box-shadow:0 0 25px #e8c66e30;
+transform:translateY(-5px);
+}
+
+.tool strong{
+display:block;
+font-size:13px;
+color:var(--gold);
+margin-bottom:10px;
+}
+
+.tool span{
+display:block;
+font-size:10px;
+color:#aaa;
+line-height:1.7;
+}
+
+.card{
+background:linear-gradient(145deg,#171717,#0d0d0d);
+border:1px solid var(--line);
+padding:19px;
+border-radius:16px;
+margin-top:18px;
+animation:fadeUp .6s ease both;
+scroll-margin-top:15px;
+}
+
+.card h3{
+color:var(--gold);
+font-family:Orbitron;
+font-size:14px;
+margin-bottom:13px;
+}
+
+input{
+width:100%;
+padding:14px;
+background:#080808;
+border:1px solid #594522;
+border-radius:9px;
+color:white;
+margin:8px 0;
+font-family:Poppins;
+outline:none;
+}
+
+input:focus{
+border-color:var(--gold);
+box-shadow:0 0 12px #e8c66e25;
+}
+
+.action{
+width:100%;
+padding:13px;
+margin-top:9px;
+border:0;
+border-radius:9px;
+background:linear-gradient(100deg,#a77b28,#f0d68d,#a77b28);
+background-size:200%;
+color:#111;
+font-weight:800;
+font-family:Orbitron;
+font-size:11px;
+cursor:pointer;
+transition:.3s;
+}
+
+.action:hover{
+background-position:100%;
+box-shadow:0 0 18px #e8c66e55;
+transform:scale(1.02);
+}
+
+.result{
+margin-top:13px;
+padding:13px;
+background:#090909;
+border:1px solid #342b19;
+border-radius:9px;
+color:var(--gold);
+font-size:12px;
+line-height:1.8;
+overflow-wrap:anywhere;
+white-space:pre-wrap;
+}
+
+.tip{
+background:#17140e;
+border-left:3px solid var(--gold);
+padding:13px;
+border-radius:7px;
+font-size:12px;
+line-height:1.8;
+margin:9px 0;
+}
+
 nav{
- display:flex;gap:8px;overflow-x:auto;
- padding:10px 0;
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding:17px 0 8px;
 }
+
 nav button{
- min-width:105px;background:#202633;
- color:white;border:1px solid #555;
+flex-shrink:0;
+background:#171717;
+color:var(--gold);
+border:1px solid #594522;
+padding:10px 13px;
+border-radius:30px;
+font-size:10px;
 }
-nav button.active{background:#d9b75f;color:#111}
-@media(max-width:400px){
- .grid{grid-template-columns:1fr}
+
+nav button.active{
+background:var(--gold);
+color:black;
+}
+
+.hidden{display:none}
+
+footer{
+text-align:center;
+color:#827653;
+font-size:10px;
+letter-spacing:2px;
+padding:30px 12px;
+border-top:1px solid #302719;
+margin-top:35px;
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:360px){
+.grid{grid-template-columns:1fr}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+animation:none!important;
+transition:none!important;
+scroll-behavior:auto!important;
+}
 }
 </style>
 </head>
 
 <body>
 
+<canvas id="particles"></canvas>
+
 <header>
- <div class="logo">AURA 007</div>
- <p>CYBER SECURITY SUITE | ANDROID EDITION</p>
- <p>LEARN • ANALYZE • PROTECT</p>
+<div class="logo">AURA 007</div>
+<div class="tagline">CYBER SECURITY SUITE</div>
+<div class="orbit"></div>
+<div class="status">● SYSTEM READY</div>
 </header>
 
-<main>
+<div class="container">
 
-<div class="card">
- <h2>SECURITY DASHBOARD</h2>
- <p>Welcome to your personal cybersecurity toolkit.</p>
- <div class="grid">
-  <div class="result">06<br>Security Tools</div>
-  <div class="result">V1.0<br>Software Version</div>
- </div>
+<section class="welcome">
+<h2>WELCOME TO AURA</h2>
+<p>
+Your personal Cybersecurity Command Center.
+Learn, analyze and improve digital protection
+with professional security tools.
+</p>
+</section>
+
+<h3 class="heading">SECURITY MODULES</h3>
+
+<div class="grid">
+<button class="tool" onclick="openTool('password')">
+<strong>01 / PASSWORD SCANNER</strong>
+<span>Analyze sample password strength.</span>
+</button>
+
+<button class="tool" onclick="openTool('ip')">
+<strong>02 / IP VALIDATOR</strong>
+<span>Validate IPv4 addresses.</span>
+</button>
+
+<button class="tool" onclick="openTool('url')">
+<strong>03 / URL ANALYZER</strong>
+<span>Inspect suspicious URL signs.</span>
+</button>
+
+<button class="tool" onclick="openTool('hash')">
+<strong>04 / SHA-256 HASH</strong>
+<span>Calculate file fingerprints.</span>
+</button>
+
+<button class="tool" onclick="openTool('safety')">
+<strong>05 / CYBER SAFETY</strong>
+<span>Learn online protection.</span>
+</button>
+
+<button class="tool" onclick="openTool('reports')">
+<strong>06 / SECURITY REPORTS</strong>
+<span>Download local test reports.</span>
+</button>
 </div>
 
 <nav>
- <button class="active" onclick="showTool('password',this)">Password</button>
- <button onclick="showTool('ip',this)">IP</button>
- <button onclick="showTool('url',this)">URL</button>
- <button onclick="showTool('hash',this)">File Hash</button>
- <button onclick="showTool('safety',this)">Safety</button>
- <button onclick="showTool('report',this)">Reports</button>
+<button class="active" onclick="openTool('password',this)">Password</button>
+<button onclick="openTool('ip',this)">IP</button>
+<button onclick="openTool('url',this)">URL</button>
+<button onclick="openTool('hash',this)">Hash</button>
+<button onclick="openTool('safety',this)">Safety</button>
+<button onclick="openTool('reports',this)">Reports</button>
 </nav>
 
-<!-- PASSWORD TOOL -->
-<section id="password" class="tool card">
- <h2>01 / PASSWORD STRENGTH CHECKER</h2>
- <p>Use a fictional sample password, never your real password.</p>
- <input id="pass" type="password"
- placeholder="Enter sample password">
- <button onclick="checkPassword()">ANALYZE PASSWORD</button>
- <div id="passResult" class="result">Waiting for input...</div>
+<section class="card" id="password">
+<h3>PASSWORD STRENGTH CHECKER</h3>
+<input id="pass" type="password" placeholder="Enter fictional sample password">
+<button class="action" onclick="checkPass()">ANALYZE PASSWORD</button>
+<div class="result" id="passResult">Waiting for input...</div>
 </section>
 
-<!-- IP TOOL -->
-<section id="ip" class="tool card hidden">
- <h2>02 / IP ADDRESS VALIDATOR</h2>
- <p>Validate an IPv4 address format.</p>
- <input id="ipInput" placeholder="Example: 192.168.1.1">
- <button onclick="checkIP()">VALIDATE IP</button>
- <div id="ipResult" class="result">Waiting for input...</div>
+<section class="card hidden" id="ip">
+<h3>IP ADDRESS VALIDATOR</h3>
+<input id="ipInput" placeholder="192.168.1.1">
+<button class="action" onclick="checkIP()">VALIDATE IP</button>
+<div class="result" id="ipResult">Waiting...</div>
 </section>
 
-<!-- URL TOOL -->
-<section id="url" class="tool card hidden">
- <h2>03 / URL SAFETY ANALYZER</h2>
- <p>Checks basic URL warning signs. It does not guarantee safety.</p>
- <input id="urlInput" placeholder="https://example.com">
- <button onclick="checkURL()">ANALYZE URL</button>
- <div id="urlResult" class="result">Waiting for input...</div>
+<section class="card hidden" id="url">
+<h3>URL SAFETY ANALYZER</h3>
+<input id="urlInput" placeholder="https://example.com">
+<button class="action" onclick="checkURL()">ANALYZE URL</button>
+<div class="result" id="urlResult">Waiting...</div>
 </section>
 
-<!-- HASH TOOL -->
-<section id="hash" class="tool card hidden">
- <h2>04 / SHA-256 FILE HASH CHECKER</h2>
- <p>Calculate a file's SHA-256 fingerprint locally.</p>
- <input type="file" id="fileInput">
- <button onclick="hashFile()">CALCULATE HASH</button>
- <div id="hashResult" class="result">No file selected.</div>
+<section class="card hidden" id="hash">
+<h3>SHA-256 FILE HASH</h3>
+<input type="file" id="fileInput">
+<button class="action" onclick="hashFile()">CALCULATE HASH</button>
+<div class="result" id="hashResult">Select a file.</div>
 </section>
 
-<!-- SAFETY -->
-<section id="safety" class="tool card hidden">
- <h2>05 / CYBER SAFETY GUIDE</h2>
- <div class="result">
-  1. Never share your OTP.<br><br>
-  2. Use unique passwords.<br><br>
-  3. Enable two-factor authentication.<br><br>
-  4. Avoid suspicious links.<br><br>
-  5. Keep your software updated.<br><br>
-  6. Never access systems without permission.
- </div>
+<section class="card hidden" id="safety">
+<h3>CYBER SAFETY CENTER</h3>
+<div class="tip">01 — Never share your OTP.</div>
+<div class="tip">02 — Use unique passwords.</div>
+<div class="tip">03 — Enable two-factor authentication.</div>
+<div class="tip">04 — Avoid suspicious links.</div>
+<div class="tip">05 — Update your software.</div>
+<div class="tip">06 — Always obtain permission before security testing.</div>
 </section>
 
-<!-- REPORT -->
-<section id="report" class="tool card hidden">
- <h2>06 / SECURITY REPORTS</h2>
- <p>Your latest tool results appear here.</p>
- <div id="reports" class="result">
-  No reports generated yet.
- </div>
- <button onclick="downloadReport()">DOWNLOAD REPORT</button>
+<section class="card hidden" id="reports">
+<h3>SECURITY REPORTS</h3>
+<div class="result" id="reportResult">No reports yet.</div>
+<button class="action" onclick="downloadReport()">DOWNLOAD REPORT</button>
 </section>
 
-</main>
+</div>
 
 <footer>
- AURA 007 CYBER SECURITY SUITE<br>
- Educational Security Software | Version 1.0
+AURA 007<br><br>
+VIP CYBER SECURITY SUITE<br><br>
+VERSION 1.0
 </footer>
 
 <script>
-let reportData=[];
 
-function showTool(id,btn){
- document.querySelectorAll(".tool").forEach(x=>{
-  x.classList.add("hidden");
- });
- document.getElementById(id).classList.remove("hidden");
+// ANIMATED PARTICLE BACKGROUND
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
 
- document.querySelectorAll("nav button").forEach(x=>{
-  x.classList.remove("active");
- });
- btn.classList.add("active");
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+window.addEventListener("resize",resize);
+resize();
+
+for(let i=0;i<55;i++){
+particles.push({
+x:Math.random()*innerWidth,
+y:Math.random()*innerHeight,
+r:Math.random()*1.8+.5,
+s:Math.random()*.5+.15
+});
 }
 
-function saveReport(title,result){
- const time=new Date().toLocaleString();
- reportData.unshift({title,result,time});
- document.getElementById("reports").textContent=
- reportData.map(x=>
- x.time+" | "+x.title+" | "+x.result
- ).join("\n");
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+p.y-=p.s;
+if(p.y<0){
+p.y=canvas.height;
+p.x=Math.random()*canvas.width;
+}
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="rgba(232,198,110,.55)";
+ctx.fill();
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+// NAVIGATION
+function openTool(id,btn){
+document.querySelectorAll(".card").forEach(x=>x.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+if(btn){
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");
+}
+document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function checkPassword(){
- const p=document.getElementById("pass").value;
- const out=document.getElementById("passResult");
+// REPORTS
+let reports=[];
 
- if(!p){
-  out.textContent="Enter a sample password.";
-  return;
- }
-
- let score=0;
- if(p.length>=12)score++;
- if(/[A-Z]/.test(p))score++;
- if(/[a-z]/.test(p))score++;
- if(/[0-9]/.test(p))score++;
- if(/[^A-Za-z0-9]/.test(p))score++;
-
- let strength=score>=5?"Strong":
- score>=3?"Medium":"Weak";
-
- out.textContent="Strength: "+strength+
- " | Checks passed: "+score+"/5";
-
- saveReport("Password Checker",strength);
- document.getElementById("pass").value="";
+function addReport(name,result){
+reports.unshift({
+name,
+result,
+time:new Date().toLocaleString()
+});
+document.getElementById("reportResult").textContent=
+reports.map(r=>r.time+" | "+r.name+" | "+r.result).join("\n");
 }
 
+// PASSWORD CHECKER
+function checkPass(){
+let p=document.getElementById("pass").value;
+let out=document.getElementById("passResult");
+
+if(!p){
+out.textContent="Enter a fictional sample password.";
+return;
+}
+
+let score=0;
+if(p.length>=12)score++;
+if(/[A-Z]/.test(p))score++;
+if(/[a-z]/.test(p))score++;
+if(/[0-9]/.test(p))score++;
+if(/[^A-Za-z0-9]/.test(p))score++;
+
+let level=score===5?"STRONG":score>=3?"MEDIUM":"WEAK";
+out.textContent="STRENGTH: "+level+" | SCORE: "+score+"/5";
+addReport("Password Checker",level);
+document.getElementById("pass").value="";
+}
+
+// IP VALIDATOR
 function checkIP(){
- const ip=document.getElementById("ipInput").value.trim();
- const parts=ip.split(".");
-
- const valid=parts.length===4 &&
- parts.every(x=>
- /^\d{1,3}$/.test(x) &&
- Number(x)>=0 && Number(x)<=255
- );
-
- const result=valid?"Valid IPv4 format":"Invalid IPv4 format";
-
- document.getElementById("ipResult").textContent=result;
- saveReport("IP Validator",result);
+let ip=document.getElementById("ipInput").value.trim();
+let parts=ip.split(".");
+let valid=parts.length===4&&parts.every(x=>
+/^\d{1,3}$/.test(x)&&Number(x)>=0&&Number(x)<=255
+);
+let result=valid?"Valid IPv4 format":"Invalid IPv4 format";
+document.getElementById("ipResult").textContent=result;
+if(ip)addReport("IP Validator",result);
 }
 
+// URL ANALYZER
 function checkURL(){
- const value=document.getElementById("urlInput").value.trim();
- const out=document.getElementById("urlResult");
+let value=document.getElementById("urlInput").value.trim();
+let out=document.getElementById("urlResult");
 
- try{
-  const u=new URL(value);
+try{
+let u=new URL(value);
+if(!["https:","http:"].includes(u.protocol)||!u.hostname||u.username||u.password)throw Error();
 
-  if(!["http:","https:"].includes(u.protocol) ||
-     !u.hostname || u.username || u.password){
-   throw new Error("Invalid URL");
-  }
+let warnings=[];
+if(u.protocol!=="https:")warnings.push("HTTPS not detected");
+if(u.hostname.includes("xn--"))warnings.push("Internationalized domain");
+if(u.hostname.split(".").length>5)warnings.push("Many subdomains");
 
-  let warnings=[];
-
-  if(u.protocol!=="https:")
-   warnings.push("HTTPS not detected");
-
-  if(u.hostname.includes("xn--"))
-   warnings.push("Internationalized domain");
-
-  if(u.hostname.split(".").length>5)
-   warnings.push("Many subdomains");
-
-  const result=warnings.length?
-   warnings.join("; "):
-   "No listed warning signs found.";
-
-  out.textContent=result+
-   " This is not a full security scan.";
-
-  saveReport("URL Analyzer",result);
-
- }catch(e){
-  out.textContent="Invalid URL. Enter a valid HTTP/HTTPS address.";
- }
+let result=warnings.length?warnings.join("; "):"No listed warning signs found";
+out.textContent=result+"\nThis is not a complete safety scan.";
+addReport("URL Analyzer",result);
+}catch(e){
+out.textContent="Invalid URL.";
+}
 }
 
+// FILE HASH
 async function hashFile(){
- const file=document.getElementById("fileInput").files[0];
- const out=document.getElementById("hashResult");
+let file=document.getElementById("fileInput").files[0];
+let out=document.getElementById("hashResult");
 
- if(!file){
-  out.textContent="Choose a file first.";
-  return;
- }
-
- if(!window.crypto || !crypto.subtle){
-  out.textContent="Secure browser context required (HTTPS).";
-  return;
- }
-
- try{
-  out.textContent="Calculating...";
-  const buffer=await file.arrayBuffer();
-  const hash=await crypto.subtle.digest("SHA-256",buffer);
-
-  const hex=Array.from(new Uint8Array(hash))
-   .map(b=>b.toString(16).padStart(2,"0"))
-   .join("");
-
-  out.textContent="File: "+file.name+
-   "\nSHA-256: "+hex;
-
-  saveReport("SHA-256",file.name+" | "+hex);
-
- }catch(e){
-  out.textContent="Could not calculate file hash.";
- }
+if(!file){out.textContent="Choose a file first.";return;}
+if(!window.crypto?.subtle){
+out.textContent="HTTPS secure browser context required.";
+return;
+}
+if(file.size>20*1024*1024){
+out.textContent="Please choose a file smaller than 20 MB.";
+return;
 }
 
+try{
+out.textContent="Calculating...";
+let buffer=await file.arrayBuffer();
+let hash=await crypto.subtle.digest("SHA-256",buffer);
+let hex=Array.from(new Uint8Array(hash))
+.map(x=>x.toString(16).padStart(2,"0")).join("");
+
+out.textContent="FILE: "+file.name+"\nSHA-256: "+hex;
+addReport("SHA-256",file.name+" | "+hex);
+}catch(e){
+out.textContent="Hash calculation failed.";
+}
+}
+
+// DOWNLOAD REPORT
 function downloadReport(){
- if(!reportData.length){
-  alert("No reports available.");
-  return;
- }
-
- const content="AURA 007 SECURITY REPORT\n\n"+
- reportData.map(x=>
- x.time+" | "+x.title+" | "+x.result
- ).join("\n\n");
-
- const blob=new Blob([content],{type:"text/plain"});
- const link=document.createElement("a");
- link.href=URL.createObjectURL(blob);
- link.download="AURA007-Report.txt";
- link.click();
- URL.revokeObjectURL(link.href);
+if(!reports.length){
+alert("No reports available.");
+return;
 }
-</script>
 
+let text="AURA 007 SECURITY REPORT\n\n"+
+reports.map(r=>r.time+" | "+r.name+" | "+r.result).join("\n\n");
+
+let blob=new Blob([text],{type:"text/plain"});
+let a=document.createElement("a");
+let url=URL.createObjectURL(blob);
+a.href=url;
+a.download="AURA007-Report.txt";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+</script>
 </body>
 </html>
