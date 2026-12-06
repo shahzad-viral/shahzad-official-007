@@ -357,6 +357,112 @@ footer{
 </main>
 
 <footer>
+// Cloudflare Worker: AI paper checker (11th class)
+// Secret needed in Cloudflare: ANTHROPIC_API_KEY
+
+const ALLOWED_ORIGIN = "https://shahzad-viral.github.io"; // apni website ka address
+const MODEL = "claude-haiku-5-5";
+
+// Naye sawal yahan add karein. keyPoints = sahi jawab ke nukte (marking scheme).
+const QUESTIONS = [
+  {
+    id: "phy-ch1-q1",
+    subject: "Physics",
+    chapter: "Ch 1: Measurements",
+    question: "What are physical quantities? Discuss their different types.",
+    marks: 4,
+    keyPoints: [
+      "Physical quantities are measurable quantities used to describe the laws of physics.",
+      "They are of two types: base quantities and derived quantities.",
+      "Base quantities are the minimum set from which all other quantities can be defined; examples: length, mass, time.",
+      "Derived quantities are defined in terms of base quantities; examples: velocity, acceleration, force, momentum.",
+    ],
+  },
+  {
+    id: "phy-ch1-q2",
+    subject: "Physics",
+    chapter: "Ch 1: Measurements",
+    question: "How can we measure base/physical quantities?",
+    marks: 3,
+    keyPoints: [
+      "Measuring a base quantity involves two steps.",
+      "Step 1: choosing a standard (a unit to compare with).",
+      "Step 2: the procedure of comparing the quantity to be measured with that standard.",
+    ],
+  },
+  {
+    id: "phy-ch1-q3",
+      "Base units are the units used to express base quantities.",
+      "SI has seven base units: metre (length), kilogram (mass), second (time), ampere (electric current), kelvin (temperature), mole (amount of substance), candela (luminous intensity).",
+      "All other (derived) units are formed by combining base units.",
+    ],
+  },
+];
+
+export default {
+  async fetch(request, env) {
+    const cors = {
+      "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+    };
+    const json = (obj, status = 200) =>
+      new Response(JSON.stringify(obj), {
+        status,
+        headers: { ...cors, "Content-Type": "application/json" },
+      });
+
+    if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+
+    const url = new URL(request.url);
+
+    // Sawalon ki list (keyPoints student ko nahi bheje jate)
+    if (request.method === "GET" && url.pathname === "/questions") {
+      return json(
+        QUESTIONS.map(({ id, subject, chapter, question, marks }) => ({
+          id, subject, chapter, question, marks,
+        }))
+      );
+    }
+
+    if (request.method === "POST" && url.pathname === "/check") {
+      let body;
+      try {
+            max_tokens: 600,
+            system,
+            messages: [{ role: "user", content: userMsg }],
+          }),
+        });
+      } catch {
+        return json({ error: "AI se rabta nahi hua. Dobara koshish karein." }, 502);
+      }
+
+      if (!res.ok) return json({ error: "AI ne jawab nahi diya. Dobara koshish karein." }, 502);
+
+      const data = await res.json();
+      const text = (data.content || []).map((b) => b.text || "").join("");
+      const match = text.match(/\{[\s\S]*\}/);
+      let result;
+      try {
+        result = JSON.parse(match[0]);
+      } catch {
+        return json({ error: "AI ka jawab samajh nahi aya. Dobara koshish karein." }, 502);
+      }
+
+      const marks = Math.max(0, Math.min(q.marks, Number(result.marks) || 0));
+      return json({
+        marks,
+        out_of: q.marks,
+        correct_points: Array.isArray(result.correct_points) ? result.correct_points : [],
+        missing_points: Array.isArray(result.missing_points) ? result.missing_points : [],
+        feedback: String(result.feedback || ""),
+      });
+    }
+
+    return json({ error: "Not found" }, 404);
+  },
+};
+
   © 2026 AURA 007 — SHAHZAD AHMAD. All Rights Reserved.
 </footer>
 
